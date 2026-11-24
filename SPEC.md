@@ -1,7 +1,7 @@
 # SPEC — ARTE / Archivo Visual v2
 
 > Documento de especificación (spec-driven development). Nada se implementa sin estar aquí.
-> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ · F1 ✅ · F2 ✅ · F3 ✅ · F4 ✅ · F5 ✅ · F6 ✅
+> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ · F1 ✅ · F2 ✅ · F3 ✅ · F4 ✅ · F5 ✅ · F6 ✅ · F7 ✅
 
 ---
 
@@ -123,6 +123,9 @@ Clic de bloqueo/desbloqueo, teclado numérico, obturador, apertura de app. Sinte
 - **Cursor personalizado**: punto + anillo que cambia según lo que hay debajo (VER, PLAY, ARRASTRA); imagen que sigue al cursor al pasar por los índices del catálogo.
 - Inclinación 3D sutil del teléfono siguiendo al ratón.
 - **CA11.1** El cursor personalizado se desactiva en táctil y con `prefers-reduced-motion`.
+
+- **Decisión F7:** tres columnas en escritorio ancho (ficha | teléfono | índice + Ahora suena); por debajo de 1180 px se oculta el índice y por debajo de 900 px también la ficha. El título de la ficha se ajusta solo al ancho sin partir palabras. La linterna oscurece toda la página salvo el haz y el teléfono. Hacer clic en una fila del índice abre esa foto en el teléfono.
+- **Decisión F7:** las animaciones "desde → hasta" fijan su estado inicial al instante (`src/ui/anim.js`) para que un navegador lento no deshaga el estado final.
 
 ### R12 — Móvil real
 - Ancho < 768 px o dispositivo táctil: sin marco, la pantalla del teléfono ocupa el viewport (`100dvh`), el catálogo exterior se oculta o pasa a una sección inferior simple.

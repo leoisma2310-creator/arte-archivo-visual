@@ -1,5 +1,6 @@
 import { focusSoft } from '../../ui/focus.js';
 import { gsap } from 'gsap';
+import { fromTo } from '../../ui/anim.js';
 import { engine } from '../../audio/engine.js';
 import { fmtTime } from '../../audio/library.js';
 import { g } from '../../audio/glyphs.js';
@@ -154,7 +155,7 @@ export function createNowPlaying(host) {
     emit('statusbar:style', 'dark');
     if (instant || reduced()) gsap.set(el, { yPercent: 0, y: 0 });
     else {
-      gsap.fromTo(el, { yPercent: 100, y: 0 }, { yPercent: 0, duration: 0.45, ease: 'expo.out' });
+      fromTo(el, { yPercent: 100, y: 0 }, { yPercent: 0, duration: 0.45, ease: 'expo.out' });
       setTimeout(() => { if (isOpen) { gsap.killTweensOf(el); gsap.set(el, { yPercent: 0, y: 0 }); } }, 480);
     }
     focusSoft($('.np-play'));

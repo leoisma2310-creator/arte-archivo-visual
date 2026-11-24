@@ -1,5 +1,6 @@
 import { focusSoft } from '../../ui/focus.js';
 import { gsap } from 'gsap';
+import { fromTo } from '../../ui/anim.js';
 import { engine } from '../../audio/engine.js';
 import { fmtTime } from '../../audio/library.js';
 import { g } from '../../audio/glyphs.js';
@@ -146,7 +147,7 @@ export function createVideoPlayer(host) {
     video.src = item.src;
     if (item.poster) video.poster = item.poster; else video.removeAttribute('poster');
     emit('statusbar:style', 'light');
-    gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: reduced() ? 0 : 0.25 });
+    fromTo(el, { opacity: 0 }, { opacity: 1, duration: reduced() ? 0 : 0.25 });
     paintPlay();
     paintTime();
     showUI(false);

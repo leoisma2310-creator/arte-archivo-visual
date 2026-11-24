@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import { fromTo } from '../ui/anim.js';
 import { photos, thumbSrc } from '../data/photos.js';
 import { emit } from '../state.js';
 
@@ -94,10 +95,10 @@ export function enterHome(home, wallpaper) {
   if (reduced()) { gsap.from(home, { opacity: 0, duration: 0.2 }); return; }
   const icons = home.querySelectorAll('.sb-page:not([inert]) .sb-icon');
   const dock = home.querySelector('.sb-dock');
-  gsap.fromTo(icons,
+  fromTo(icons,
     { scale: 1.9, opacity: 0 },
     { scale: 1, opacity: 1, duration: 0.75, ease: 'expo.out', stagger: { each: 0.018, from: 'center', grid: 'auto' }, clearProps: 'transform,opacity' });
-  gsap.fromTo(dock, { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: 'expo.out', delay: 0.1, clearProps: 'transform' });
-  gsap.fromTo(home.querySelector('.sb-dots'), { opacity: 0 }, { opacity: 1, duration: 0.4, delay: 0.3, clearProps: 'opacity' });
-  if (wallpaper) gsap.fromTo(wallpaper, { scale: 1.15 }, { scale: 1, duration: 0.9, ease: 'expo.out' });
+  fromTo(dock, { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: 'expo.out', delay: 0.1, clearProps: 'transform' });
+  fromTo(home.querySelector('.sb-dots'), { opacity: 0 }, { opacity: 1, duration: 0.4, delay: 0.3, clearProps: 'opacity' });
+  if (wallpaper) fromTo(wallpaper, { scale: 1.15 }, { scale: 1, duration: 0.9, ease: 'expo.out' });
 }

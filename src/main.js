@@ -8,6 +8,7 @@ import './styles/lockscreen.css';
 import './styles/intro.css';
 import './styles/media-chrome.css';
 import './styles/system.css';
+import './styles/catalog.css';
 
 import './apps/index.js';
 import { createPhone } from './phone/phone.js';
@@ -25,6 +26,8 @@ import { createHardware } from './phone/hardware.js';
 import { initEffects } from './system/effects.js';
 import { initSfx } from './audio/sfx.js';
 import { getPref, setPref } from './system/prefs.js';
+import { createCatalog } from './catalog/catalog.js';
+import { initCursor } from './catalog/cursor.js';
 import { on, get, emit } from './state.js';
 
 const app = document.querySelector('#app');
@@ -46,7 +49,9 @@ app.innerHTML = `
   <main class="stage" id="stage"></main>
 `;
 
-const parts = createPhone(app.querySelector('#stage'));
+const stage = app.querySelector('#stage');
+stage.insertAdjacentHTML('beforeend', '<div class="phone-tilt" id="phoneTilt"></div>');
+const parts = createPhone(stage.querySelector('#phoneTilt'));
 createStatusBar(parts.statusbar);
 
 let manager;
@@ -75,6 +80,11 @@ const controlCenter = createControlCenter(parts.screen);
 const passcode = createPasscode(parts.screen, lock);
 createHardware(parts.screen, parts.phone);
 on('app:close', () => manager.close());
+on('lock:nudge', () => lock.nudge());
+
+// Catálogo vivo exterior + cursor e inclinación (F7)
+createCatalog(stage);
+initCursor({ stage, tiltTarget: stage.querySelector('#phoneTilt') });
 
 // Botones exteriores: Centro de control y silencio (CA10.1)
 const soundBtn = app.querySelector('[data-ext="sound"]');
@@ -110,4 +120,4 @@ parts.phone.querySelector('[data-hw="power"]').addEventListener('click', () => {
   else lock.sleep();
 });
 
-runIntro({ phone: parts.phone, screen: parts.screen, lock, header: app.querySelector('#siteHeader') });
+runIntro({ phone: parts.phone, screen: parts.screen, lock, header: app });

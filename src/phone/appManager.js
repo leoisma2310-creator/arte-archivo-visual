@@ -1,5 +1,6 @@
 import { focusSoft } from '../ui/focus.js';
 import { gsap } from 'gsap';
+import { fromTo } from '../ui/anim.js';
 import { emit, get, set } from '../state.js';
 
 /**
@@ -73,12 +74,12 @@ export function createAppManager({ screen, home, appLayer, findIcon, onHomeWhenI
     };
 
     if (reduced()) {
-      gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.15 });
+      fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.15 });
       gsap.to(home, { opacity: 0, duration: 0.15 });
       setTimeout(done, 180);
       return;
     }
-    gsap.fromTo(el,
+    fromTo(el,
       { x: g.x, y: g.y, scaleX: g.sx, scaleY: g.sy, borderRadius: g.radius, opacity: 0.2 },
       { x: 0, y: 0, scaleX: 1, scaleY: 1, borderRadius: 0, opacity: 1, duration: 0.5, ease: 'expo.out' });
     setTimeout(done, 540);
@@ -115,7 +116,7 @@ export function createAppManager({ screen, home, appLayer, findIcon, onHomeWhenI
     }
     gsap.to(el, { x: g.x, y: g.y, scaleX: g.sx, scaleY: g.sy, borderRadius: g.radius, duration: 0.42, ease: 'expo.out' });
     gsap.to(el, { opacity: 0, duration: 0.2, delay: 0.16 });
-    gsap.fromTo(home, { scale: 2.2, opacity: 0, transformOrigin: `${g.ox} ${g.oy}` }, { scale: 1, opacity: 1, duration: 0.42, ease: 'expo.out' });
+    fromTo(home, { scale: 2.2, opacity: 0, transformOrigin: `${g.ox} ${g.oy}` }, { scale: 1, opacity: 1, duration: 0.42, ease: 'expo.out' });
     gsap.to(wallpaper, { scale: 1, duration: 0.42, ease: 'expo.out' });
     setTimeout(finish, 440);
   }

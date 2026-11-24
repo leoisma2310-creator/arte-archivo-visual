@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import { fromTo } from '../ui/anim.js';
 import { secret } from '../data/media.js';
 import { emit, get, on } from '../state.js';
 import { unlockSecret } from '../system/prefs.js';
@@ -48,7 +49,7 @@ export function createPasscode(screen, lock) {
     title.textContent = 'Introducir código';
     paint();
     el.hidden = false;
-    gsap.fromTo(el, { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.25 });
+    fromTo(el, { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.25 });
     setTimeout(() => { if (isOpen) gsap.set(el, { opacity: 1, scale: 1 }); }, 300);
     focusSoft(el.querySelector('.pc-key'));
   }
@@ -80,7 +81,7 @@ export function createPasscode(screen, lock) {
     emit('sfx', 'error');
     navigator.vibrate?.([60, 40, 60]);
     title.textContent = 'Código incorrecto';
-    gsap.fromTo(el.querySelector('.pc-dots'), { x: 0 }, {
+    fromTo(el.querySelector('.pc-dots'), { x: 0 }, {
       keyframes: [{ x: -14 }, { x: 12 }, { x: -9 }, { x: 6 }, { x: -3 }, { x: 0 }],
       duration: 0.45, ease: 'none'
     });

@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import { fromTo } from '../../ui/anim.js';
 import { photoSrc, thumbSrc, photoRatio, photoSize } from '../../data/photos.js';
 import { emit, get } from '../../state.js';
 
@@ -132,7 +133,7 @@ export function createViewer(host, { backLabel = 'Fotos', findThumb } = {}) {
     if (navTween?.isActive()) navTween.progress(1); // pulsaciones rápidas: termina la anterior al instante
     const next = index + dir;
     if (!isOpen || next < 0 || next >= list.length) {
-      gsap.fromTo(track, { x: -dir * 30 }, { x: 0, duration: 0.4, ease: 'back.out(2)' });
+      fromTo(track, { x: -dir * 30 }, { x: 0, duration: 0.4, ease: 'back.out(2)' });
       return;
     }
     const W = stage.clientWidth;
@@ -295,10 +296,10 @@ export function createViewer(host, { backLabel = 'Fotos', findThumb } = {}) {
     emit('sfx', 'shutter');
     const from = fromThumb(thumbEl);
     if (from) {
-      gsap.fromTo(current(), from, { x: 0, y: 0, scale: 1, clipPath: 'inset(0px 0px 0px 0px)', duration: 0.45, ease: 'expo.out', clearProps: 'clipPath' });
-      gsap.fromTo([bg, el.querySelector('.vw-top'), el.querySelector('.vw-bottom')], { opacity: 0 }, { opacity: 1, duration: 0.3 });
+      fromTo(current(), from, { x: 0, y: 0, scale: 1, clipPath: 'inset(0px 0px 0px 0px)', duration: 0.45, ease: 'expo.out', clearProps: 'clipPath' });
+      fromTo([bg, el.querySelector('.vw-top'), el.querySelector('.vw-bottom')], { opacity: 0 }, { opacity: 1, duration: 0.3 });
     } else {
-      gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.25 });
+      fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.25 });
     }
     const opened = list[index];
     setTimeout(() => { // estado final garantizado aunque la animación vaya lenta

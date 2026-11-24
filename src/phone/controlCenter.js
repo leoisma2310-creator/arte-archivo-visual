@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import { fromTo } from '../ui/anim.js';
 import { engine } from '../audio/engine.js';
 import { g } from '../audio/glyphs.js';
 import { emit, get, on } from '../state.js';
@@ -110,7 +111,7 @@ export function createControlCenter(screen) {
     gsap.killTweensOf([el, scrim]);
     if (reduced()) { gsap.set(el, { y: 0 }); gsap.set(scrim, { opacity: 1 }); }
     else {
-      gsap.fromTo(el, { y: fromY ?? H() }, { y: 0, duration: 0.4, ease: 'expo.out' });
+      fromTo(el, { y: fromY ?? H() }, { y: 0, duration: 0.4, ease: 'expo.out' });
       gsap.to(scrim, { opacity: 1, duration: 0.3 });
     }
     setTimeout(() => { if (isOpen) { gsap.killTweensOf([el, scrim]); gsap.set(el, { y: 0 }); gsap.set(scrim, { opacity: 1 }); } }, 450);

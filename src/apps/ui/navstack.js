@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import { fromTo } from '../../ui/anim.js';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const chevron = '<svg viewBox="0 0 12 21" aria-hidden="true"><path d="M10.5 1.5 1.5 10.5l9 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -35,9 +36,9 @@ export function createNavStack(container) {
     pages.push({ page, el });
     if (prev) prev.el.inert = true;
     if (!prev || !animate || reduced()) return el;
-    gsap.fromTo(el, { xPercent: 100 }, { xPercent: 0, duration: 0.45, ease: 'expo.out' });
-    gsap.fromTo(prev.el, { xPercent: 0 }, { xPercent: -30, duration: 0.45, ease: 'expo.out' });
-    gsap.fromTo(prev.el.querySelector('.ios-content'), { opacity: 1 }, { opacity: 0.85, duration: 0.45 });
+    fromTo(el, { xPercent: 100 }, { xPercent: 0, duration: 0.45, ease: 'expo.out' });
+    fromTo(prev.el, { xPercent: 0 }, { xPercent: -30, duration: 0.45, ease: 'expo.out' });
+    fromTo(prev.el.querySelector('.ios-content'), { opacity: 1 }, { opacity: 0.85, duration: 0.45 });
     setTimeout(() => { // posición final garantizada aunque la animación vaya lenta
       if (!el.isConnected || pages[pages.length - 1]?.el !== el) return;
       gsap.killTweensOf([el, prev.el]);

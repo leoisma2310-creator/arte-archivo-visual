@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import { fromTo } from '../../ui/anim.js';
 import { registerApp } from '../../phone/appManager.js';
 import { icons } from '../../phone/icons.js';
 import { photos, thumbSrc, photoSrc } from '../../data/photos.js';
@@ -132,7 +133,7 @@ registerApp({
           <button type="button" class="st-cancel">Cancelar</button>
         </div>`;
       el.append(sheet);
-      gsap.fromTo(sheet, { opacity: 0 }, { opacity: 1, duration: 0.25 });
+      fromTo(sheet, { opacity: 0 }, { opacity: 1, duration: 0.25 });
       const done = () => sheet.remove();
       sheet.addEventListener('click', (e) => {
         const b = e.target.closest('button');
