@@ -1,7 +1,7 @@
 # SPEC — ARTE / Archivo Visual v2
 
 > Documento de especificación (spec-driven development). Nada se implementa sin estar aquí.
-> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ · F1 ✅ · F2 ✅ · F3 ✅
+> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ · F1 ✅ · F2 ✅ · F3 ✅ · F4 ✅
 
 ---
 
@@ -77,6 +77,9 @@ Apps propias con iconos diseñados en el estilo de la época: **Fotos, Música, 
 - **CA4.1** Soporta mp3 y wav (y m4a/ogg si el navegador lo permite).
 - **CA4.2** Al pasar a la siguiente pista no hay corte de UI; la cola avanza sola al terminar.
 - **CA4.3** Integración con **Media Session API**: controles del sistema/teclas multimedia del PC y pantalla de bloqueo del móvil real.
+
+- **Decisión F4:** acento rosado de la app Música de la época; Álbumes como cuadrícula; mini-reproductor sobre la barra de pestañas; la portada se encoge al pausar. Espacio = reproducir/pausa, Esc cierra "Ahora suena". Para abrir un audio desde otra app se usa `openAudio(lista, i)` (`src/audio/open.js`).
+- **Decisión F4:** los botones de volumen del marco cambian el volumen en 16 pasos y muestran el recuadro de volumen de la época.
 
 ### R5 — Audio en segundo plano
 - Un único motor de audio global (no ligado a la app abierta).

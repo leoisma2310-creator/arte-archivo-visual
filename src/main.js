@@ -6,6 +6,7 @@ import './styles/app-shell.css';
 import './styles/navstack.css';
 import './styles/lockscreen.css';
 import './styles/intro.css';
+import './styles/media-chrome.css';
 
 import './apps/index.js';
 import { createPhone } from './phone/phone.js';
@@ -15,6 +16,9 @@ import { createAppManager, getApp } from './phone/appManager.js';
 import { createLockScreen } from './phone/lockscreen.js';
 import { createAssistive } from './phone/assistive.js';
 import { runIntro, enterHome } from './intro/intro.js';
+import { createLockMedia } from './audio/lockMedia.js';
+import { createVolumeHud } from './phone/volumeHud.js';
+import { on } from './state.js';
 
 const app = document.querySelector('#app');
 app.innerHTML = `
@@ -51,6 +55,12 @@ const lock = createLockScreen(parts.screen, {
   home: parts.home,
   onUnlocked: () => { if (!manager.current) enterHome(parts.home, wallpaper); }
 });
+
+createLockMedia(lock.mediaSlot);
+createVolumeHud(parts.screen, parts.phone);
+
+// Cualquier módulo puede pedir abrir una app (p. ej. abrir un audio desde otra app)
+on('app:launch', ({ id, params }) => { if (lock.state === 'unlocked') manager.open(id, params); });
 
 // Botón de inicio: enciende la pantalla si está apagada; con bloqueo da una pista; si no, inicio normal.
 const pressHome = () => {

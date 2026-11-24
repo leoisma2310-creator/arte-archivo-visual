@@ -10,6 +10,7 @@ export function createStatusBar(el) {
     </div>
     <div class="sb-center"><time class="sb-time"></time><svg class="sb-lock" viewBox="0 0 9 12" aria-label="Bloqueado"><path d="M2 5V3.5a2.5 2.5 0 0 1 5 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/><rect y="5" width="9" height="7" rx="1.2" fill="currentColor"/></svg></div>
     <div class="sb-right">
+      <svg class="sb-play" viewBox="0 0 8 9" aria-label="Reproduciendo"><path d="M0 0v9l8-4.5z" fill="currentColor"/></svg>
       <span class="sb-percent">87 %</span>
       <span class="sb-battery" aria-hidden="true"><i></i></span>
     </div>
@@ -48,4 +49,6 @@ export function createStatusBar(el) {
   on('statusbar:style', (style) => { el.dataset.style = style; });
   el.dataset.style = 'light';
   on('lock:change', (s) => el.toggleAttribute('data-locked', s !== 'unlocked'));
+  // Indicador ▶ mientras suena audio (R5)
+  on('audio:state', ({ playing }) => el.toggleAttribute('data-playing', playing));
 }

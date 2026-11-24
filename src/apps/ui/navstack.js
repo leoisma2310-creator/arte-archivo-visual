@@ -38,6 +38,12 @@ export function createNavStack(container) {
     gsap.fromTo(el, { xPercent: 100 }, { xPercent: 0, duration: 0.45, ease: 'expo.out' });
     gsap.fromTo(prev.el, { xPercent: 0 }, { xPercent: -30, duration: 0.45, ease: 'expo.out' });
     gsap.fromTo(prev.el.querySelector('.ios-content'), { opacity: 1 }, { opacity: 0.85, duration: 0.45 });
+    setTimeout(() => { // posición final garantizada aunque la animación vaya lenta
+      if (!el.isConnected || pages[pages.length - 1]?.el !== el) return;
+      gsap.killTweensOf([el, prev.el]);
+      gsap.set(el, { xPercent: 0 });
+      gsap.set(prev.el, { xPercent: -30 });
+    }, 480);
     return el;
   }
 
@@ -54,9 +60,18 @@ export function createNavStack(container) {
       gsap.set(prev.el.querySelector('.ios-content'), { opacity: 1 });
       return true;
     }
-    gsap.to(top.el, { xPercent: 100, duration: 0.35, ease: 'power2.out', onComplete: () => top.el.remove() });
+    gsap.to(top.el, { xPercent: 100, duration: 0.35, ease: 'power2.out' });
     gsap.to(prev.el, { xPercent: 0, duration: 0.35, ease: 'power2.out' });
     gsap.to(prev.el.querySelector('.ios-content'), { opacity: 1, duration: 0.35 });
+    setTimeout(() => {
+      gsap.killTweensOf(top.el);
+      top.el.remove();
+      if (pages[pages.length - 1] === prev) {
+        gsap.killTweensOf([prev.el, prev.el.querySelector('.ios-content')]);
+        gsap.set(prev.el, { xPercent: 0 });
+        gsap.set(prev.el.querySelector('.ios-content'), { opacity: 1 });
+      }
+    }, 380);
     return true;
   }
 

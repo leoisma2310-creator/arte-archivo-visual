@@ -56,7 +56,7 @@ export function createLockScreen(screen, { home, onUnlocked }) {
   // ---- Deslizar para desbloquear ----
   let drag = null;
   el.addEventListener('pointerdown', (e) => {
-    if (state !== 'locked' || e.button !== 0) return;
+    if (state !== 'locked' || e.button !== 0 || e.target.closest('.lock-media button, .lock-media input')) return;
     drag = { x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, active: false };
   });
   el.addEventListener('pointermove', (e) => {

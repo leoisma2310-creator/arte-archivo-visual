@@ -300,6 +300,15 @@ export function createViewer(host, { backLabel = 'Fotos', findThumb } = {}) {
     } else {
       gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.25 });
     }
+    const opened = list[index];
+    setTimeout(() => { // estado final garantizado aunque la animación vaya lenta
+      if (!isOpen || list[index] !== opened) return;
+      const z = current();
+      const chrome = [el, bg, el.querySelector('.vw-top'), el.querySelector('.vw-bottom')];
+      gsap.killTweensOf([z, ...chrome]);
+      if (z) gsap.set(z, { x: 0, y: 0, scale: 1, clearProps: 'clipPath' });
+      gsap.set(chrome, { clearProps: 'opacity' });
+    }, 500);
   }
 
   function close() {
@@ -310,7 +319,7 @@ export function createViewer(host, { backLabel = 'Fotos', findThumb } = {}) {
     const to = zoom.s > 1.01 ? null : fromThumb(thumbEl);
     emit('statusbar:style', 'dark');
     emit('photo:close', { photo });
-    const done = () => { el.hidden = true; track.innerHTML = ''; gsap.set([el, bg], { clearProps: 'opacity' }); el.classList.remove('vw-immersive', 'vw-show-info', 'vw-zoomed'); };
+    const done = () => { el.hidden = true; track.innerHTML = ''; gsap.killTweensOf([el, bg, el.querySelector('.vw-top'), el.querySelector('.vw-bottom')]); gsap.set([el, bg, el.querySelector('.vw-top'), el.querySelector('.vw-bottom')], { clearProps: 'opacity' }); el.classList.remove('vw-immersive', 'vw-show-info', 'vw-zoomed'); };
     if (to) {
       gsap.to(current(), { ...to, duration: 0.35, ease: 'power3.out' });
       gsap.to([bg, el.querySelector('.vw-top'), el.querySelector('.vw-bottom')], { opacity: 0, duration: 0.25, onComplete: () => { gsap.set([el.querySelector('.vw-top'), el.querySelector('.vw-bottom')], { clearProps: 'opacity' }); } });
