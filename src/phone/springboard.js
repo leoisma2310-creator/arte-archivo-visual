@@ -9,12 +9,16 @@ const DOCK = ['photos', 'music', 'videos', 'settings'];
  * Las fotos aparecen como "apps" (evolución del concepto original del sitio).
  */
 export function createSpringboard(el, { getApp, launch }) {
-  const items = [
-    { kind: 'app', id: 'voice' },
-    ...photos.filter((p) => !p.hidden).map((photo) => ({ kind: 'photo', photo }))
-  ];
-  const pages = [];
-  for (let i = 0; i < items.length; i += PER_PAGE) pages.push(items.slice(i, i + PER_PAGE));
+  let pages = [];
+  const buildPages = () => {
+    const items = [
+      { kind: 'app', id: 'voice' },
+      ...(get('secret') ? [{ kind: 'app', id: 'hidden' }] : []), // aparece tras el código secreto
+      ...photos.filter((p) => !p.hidden).map((photo) => ({ kind: 'photo', photo }))
+    ];
+    pages = [];
+    for (let i = 0; i < items.length; i += PER_PAGE) pages.push(items.slice(i, i + PER_PAGE));
+  };
 
   const iconHTML = (item) => {
     if (item.kind === 'app') {
@@ -29,22 +33,24 @@ export function createSpringboard(el, { getApp, launch }) {
 
   el.innerHTML = `
     <div class="sb" role="region" aria-label="Pantalla de inicio">
-      <div class="sb-pages" id="sbPages">
-        <div class="sb-track" id="sbTrack">
-          ${pages.map((page, i) => `<div class="sb-page" role="group" aria-label="Página ${i + 1} de ${pages.length}">${page.map(iconHTML).join('')}</div>`).join('')}
-        </div>
-      </div>
-      <div class="sb-dots" role="tablist" aria-label="Páginas">
-        ${pages.map((_, i) => `<button class="sb-dot" type="button" role="tab" data-page="${i}" aria-label="Página ${i + 1}"></button>`).join('')}
-      </div>
+      <div class="sb-pages" id="sbPages"><div class="sb-track" id="sbTrack"></div></div>
+      <div class="sb-dots" role="tablist" aria-label="Páginas"></div>
       <nav class="sb-dock" aria-label="Dock">${DOCK.map((id) => iconHTML({ kind: 'app', id })).join('')}</nav>
     </div>
   `;
 
   const viewport = el.querySelector('#sbPages');
   const track = el.querySelector('#sbTrack');
-  const dots = [...el.querySelectorAll('.sb-dot')];
+  const dotsEl = el.querySelector('.sb-dots');
+  let dots = [];
   let page = 0;
+
+  const renderPages = () => {
+    buildPages();
+    track.innerHTML = pages.map((pg, i) => `<div class="sb-page" role="group" aria-label="Página ${i + 1} de ${pages.length}">${pg.map(iconHTML).join('')}</div>`).join('');
+    dotsEl.innerHTML = pages.map((_, i) => `<button class="sb-dot" type="button" role="tab" data-page="${i}" aria-label="Página ${i + 1}"></button>`).join('');
+    dots = [...dotsEl.children];
+  };
 
   const setPage = (n, animate = true) => {
     page = Math.max(0, Math.min(pages.length - 1, n));
@@ -54,8 +60,10 @@ export function createSpringboard(el, { getApp, launch }) {
     track.querySelectorAll('.sb-page').forEach((p, i) => p.inert = i !== page);
     emit('springboard:page', page);
   };
+  renderPages();
   setPage(0, false);
-  dots.forEach((d) => d.addEventListener('click', () => setPage(Number(d.dataset.page))));
+  dotsEl.addEventListener('click', (e) => { const d = e.target.closest('.sb-dot'); if (d) setPage(Number(d.dataset.page)); });
+  on('secret:change', () => { renderPages(); setPage(0, false); });
 
   // ---- Swipe horizontal entre páginas ----
   let drag = null;

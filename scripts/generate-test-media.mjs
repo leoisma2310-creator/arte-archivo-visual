@@ -126,3 +126,16 @@ save('covers', 'pl01.svg', cover('NOCHES', 'PLAYLIST', '#0b1530', '#3c5aa6'));
 save('covers', 'pl02.svg', cover('TODO', 'PLAYLIST', '#111', '#888'));
 
 console.log('Media de prueba generada en /public');
+
+// Fondos de pantalla abstractos (manchas de color difuminadas, al estilo de la época)
+const blobs = (bg, colors) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 1334" preserveAspectRatio="xMidYMid slice">
+<defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="90"/></filter>
+<filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0"/></filter></defs>
+<rect width="750" height="1334" fill="${bg}"/>
+<g filter="url(#b)">${colors.map(([c, x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('')}</g>
+<rect width="750" height="1334" filter="url(#n)"/></svg>`;
+save('wallpapers', 'aurora.svg', blobs('#0b1a2e', [['#2fd1c5', 160, 300, 260], ['#5b4bdb', 600, 620, 300], ['#ff6fa8', 260, 1100, 260]]));
+save('wallpapers', 'marea.svg', blobs('#06263b', [['#1e88e5', 600, 220, 280], ['#00c2a8', 150, 760, 300], ['#0d47a1', 560, 1180, 280]]));
+save('wallpapers', 'brasa.svg', blobs('#2a0a0a', [['#ff7a18', 180, 260, 260], ['#d7263d', 620, 700, 300], ['#ffb347', 300, 1150, 240]]));
+save('wallpapers', 'grafito.svg', blobs('#121214', [['#3a3a40', 200, 300, 280], ['#6b6b75', 600, 800, 260], ['#2a2a30', 300, 1200, 300]]));
+console.log('Fondos generados en /public/wallpapers');

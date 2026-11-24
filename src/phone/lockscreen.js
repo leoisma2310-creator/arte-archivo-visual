@@ -57,7 +57,7 @@ export function createLockScreen(screen, { home, onUnlocked }) {
   // ---- Deslizar para desbloquear ----
   let drag = null;
   el.addEventListener('pointerdown', (e) => {
-    if (state !== 'locked' || e.button !== 0 || e.target.closest('.lock-media button, .lock-media input')) return;
+    if (state !== 'locked' || e.button !== 0 || e.target.closest('.lock-media button, .lock-media input, .lock-code')) return;
     drag = { x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, active: false };
   });
   el.addEventListener('pointermove', (e) => {
@@ -91,7 +91,7 @@ export function createLockScreen(screen, { home, onUnlocked }) {
     if (e.detail === 0) unlock();
     else nudge();
   });
-  el.addEventListener('click', (e) => { if (state === 'locked' && !e.target.closest('.lock-slide, .lock-media')) nudge(); });
+  el.addEventListener('click', (e) => { if (state === 'locked' && !e.target.closest('.lock-slide, .lock-media, .lock-code')) nudge(); });
 
   function nudge() {
     if (reduced()) return;

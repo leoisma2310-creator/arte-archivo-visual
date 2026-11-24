@@ -1,29 +1,7 @@
-import { registerApp } from '../phone/appManager.js';
-import { icons } from '../phone/icons.js';
+// Registro de todas las apps del teléfono (el orden de importación no importa).
 import './photos/index.js';
 import './music/index.js';
 import './videos/index.js';
 import './voice/index.js';
-
-/**
- * Apps provisionales de F1. Cada fase sustituye su `mount` por la app real:
- *   F3 Fotos ✅ · F4 Música ✅ · F5 Videos y Notas de voz ✅ · F6 Ajustes
- */
-const shell = (title, body) => `
-  <header class="ios-nav"><span></span><h1>${title}</h1><span></span></header>
-  <div class="ios-content">${body}</div>`;
-
-const soon = (phase, text) => `
-  <div class="ios-group">
-    <div class="ios-cell"><strong>Llega en ${phase}</strong></div>
-    <div class="ios-cell ios-cell-sub">${text}</div>
-  </div>
-  <p class="ios-footnote">Pulsa el botón de inicio, desliza desde abajo o presiona Esc para volver.</p>`;
-
-registerApp({
-  id: 'settings',
-  name: 'Ajustes',
-  icon: icons.settings,
-  theme: 'light',
-  mount(el) { el.innerHTML = shell('Ajustes', soon('la Fase 6', 'Fondos de pantalla, sonidos y más.')); }
-});
+import './settings/index.js';
+import './hidden/index.js';

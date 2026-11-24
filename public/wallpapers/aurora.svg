@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 1334" preserveAspectRatio="xMidYMid slice">
+<defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="90"/></filter>
+<filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0"/></filter></defs>
+<rect width="750" height="1334" fill="#0b1a2e"/>
+<g filter="url(#b)"><circle cx="160" cy="300" r="260" fill="#2fd1c5"/><circle cx="600" cy="620" r="300" fill="#5b4bdb"/><circle cx="260" cy="1100" r="260" fill="#ff6fa8"/></g>
+<rect width="750" height="1334" filter="url(#n)"/></svg>

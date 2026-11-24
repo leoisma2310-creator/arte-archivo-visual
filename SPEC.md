@@ -1,7 +1,7 @@
 # SPEC — ARTE / Archivo Visual v2
 
 > Documento de especificación (spec-driven development). Nada se implementa sin estar aquí.
-> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ · F1 ✅ · F2 ✅ · F3 ✅ · F4 ✅ · F5 ✅
+> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ · F1 ✅ · F2 ✅ · F3 ✅ · F4 ✅ · F5 ✅ · F6 ✅
 
 ---
 
@@ -104,10 +104,14 @@ Apps propias con iconos diseñados en el estilo de la época: **Fotos, Música, 
 - **CA8.1** El código y el contenido oculto se definen en el archivo de datos.
 - **Nota:** es un "easter egg", no seguridad real; el contenido oculto sigue siendo descargable por quien inspeccione el código. Nada privado debe ir ahí.
 
+- **Decisión F6:** el código se introduce con el botón de llave (abajo a la izquierda del bloqueo) o tecleando los dígitos. El álbum oculto queda visible solo durante la sesión del navegador; se puede volver a ocultar desde la app «Oculto» o en Ajustes. Fondos: los de `src/data/wallpapers.js` más cualquier foto de la galería, para bloqueo, inicio o ambas.
+
 ### R9 — Centro de control
 Deslizar desde el borde inferior de la pantalla (o botón en desktop) abre el panel:
 - Mini-reproductor (R5), slider de **volumen** (afecta al audio real), slider de **brillo** (oscurece el teléfono y el sitio entero), **linterna** (efecto de luz que sigue al cursor en el catálogo exterior), **modo avión** (silencia todo y pone "sin señal").
 - **CA9.1** Se cierra con swipe abajo, clic fuera o Esc.
+
+- **Decisión F6:** en apps, deslizar desde abajo sigue cerrando la app (CA2.1); el Centro de control se abre desde el inicio o el bloqueo con el gesto, con la tecla `C`, con el botón exterior "Centro de control" o desde el menú del botón flotante en móvil (Inicio · Centro de control · Bloquear). El botón de inicio también lo cierra.
 
 ### R10 — Sonidos de UI
 Clic de bloqueo/desbloqueo, teclado numérico, obturador, apertura de app. Sintetizados o archivos cortos propios (sin samples con copyright).
@@ -123,6 +127,8 @@ Clic de bloqueo/desbloqueo, teclado numérico, obturador, apertura de app. Sinte
 ### R12 — Móvil real
 - Ancho < 768 px o dispositivo táctil: sin marco, la pantalla del teléfono ocupa el viewport (`100dvh`), el catálogo exterior se oculta o pasa a una sección inferior simple.
 - **CA12.1** Usable con una mano; sin scroll horizontal; zonas táctiles ≥ 44 px.
+
+- **Decisión F6:** el interruptor de silencio del marco activa/desactiva los sonidos (con su recuadro «Timbre/Silencio»), igual que Ajustes, el Centro de control y el botón exterior «Sonido».
 
 ## 4. Requisitos no funcionales
 

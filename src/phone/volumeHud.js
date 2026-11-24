@@ -23,9 +23,15 @@ export function createVolumeHud(screen, phone) {
     steps.forEach((s, i) => s.classList.toggle('on', i < n));
     hud.classList.toggle('muted', n === 0);
     live.textContent = `Volumen ${Math.round(v * 100)} %`;
-    gsap.to(hud, { autoAlpha: 1, scale: 1, duration: 0.15, overwrite: true });
+    gsap.killTweensOf(hud);
+    gsap.set(hud, { visibility: 'visible', scale: 1 });
+    gsap.to(hud, { opacity: 1, duration: 0.15 });
     clearTimeout(timer);
-    timer = setTimeout(() => gsap.to(hud, { autoAlpha: 0, duration: 0.4 }), 1400);
+    timer = setTimeout(() => {
+      gsap.killTweensOf(hud);
+      gsap.to(hud, { autoAlpha: 0, duration: 0.4 });
+      timer = setTimeout(() => { gsap.killTweensOf(hud); gsap.set(hud, { autoAlpha: 0 }); }, 450);
+    }, 1400);
   };
   gsap.set(hud, { autoAlpha: 0, scale: 0.95 });
 
