@@ -18,7 +18,7 @@ import { createAssistive } from './phone/assistive.js';
 import { runIntro, enterHome } from './intro/intro.js';
 import { createLockMedia } from './audio/lockMedia.js';
 import { createVolumeHud } from './phone/volumeHud.js';
-import { on } from './state.js';
+import { on, get, emit } from './state.js';
 
 const app = document.querySelector('#app');
 app.innerHTML = `
@@ -64,6 +64,7 @@ on('app:launch', ({ id, params }) => { if (lock.state === 'unlocked') manager.op
 
 // Botón de inicio: enciende la pantalla si está apagada; con bloqueo da una pista; si no, inicio normal.
 const pressHome = () => {
+  if (get('landscape')) { emit('landscape:exit'); return; }
   if (lock.state === 'off') lock.wake();
   else if (lock.state === 'locked') lock.nudge();
   else manager.pressHome();
@@ -73,6 +74,7 @@ createAssistive(pressHome);
 
 // Botón de encendido: apaga / enciende.
 parts.phone.querySelector('[data-hw="power"]').addEventListener('click', () => {
+  if (get('landscape')) emit('landscape:exit');
   if (lock.state === 'off') lock.wake();
   else lock.sleep();
 });

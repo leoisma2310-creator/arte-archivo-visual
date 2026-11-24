@@ -27,6 +27,7 @@ export const playlists = [
   { id: 'pl02', title: 'Todo el archivo', cover: 'pl02.svg', trackIds: ['t01', 't02', 't03', 't04', 't05'] }
 ];
 
+// poster: imagen opcional en /public/videos/ (si se deja vacío, se usa un fotograma del video)
 export const videos = [
   { id: 'v01', file: 'video1.mp4', title: 'Fragmento 01', poster: '', date: '' }
 ];
@@ -51,5 +52,7 @@ export const mediaSrc = {
   track: (t) => `${base}music/${t.file}`,
   voice: (n) => `${base}voice/${n.file}`,
   video: (v) => `${base}videos/${v.file}`,
+  /** Portada opcional del video (archivo en /public/videos/). Si no hay, se captura un fotograma. */
+  poster: (v) => (v.poster ? `${base}videos/${v.poster}` : ''),
   cover: (file) => (file ? `${base}covers/${file}` : '')
 };

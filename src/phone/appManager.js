@@ -1,3 +1,4 @@
+import { focusSoft } from '../ui/focus.js';
 import { gsap } from 'gsap';
 import { emit, get, set } from '../state.js';
 
@@ -68,7 +69,7 @@ export function createAppManager({ screen, home, appLayer, findIcon, onHomeWhenI
       gsap.set(el, { clearProps: 'transform,borderRadius,opacity' });
       gsap.killTweensOf(home);
       gsap.set(home, { opacity: 0 });
-      el.querySelector('[autofocus], button, a, [tabindex]')?.focus({ preventScroll: true });
+      focusSoft(el.querySelector('[autofocus], button, a, [tabindex]'));
     };
 
     if (reduced()) {
@@ -103,7 +104,7 @@ export function createAppManager({ screen, home, appLayer, findIcon, onHomeWhenI
       gsap.set(wallpaper, { scale: 1 });
       teardown();
       closing = false;
-      origin?.closest('.sb-icon')?.focus({ preventScroll: true });
+      focusSoft(origin?.closest('.sb-icon'));
     };
 
     if (reduced()) {

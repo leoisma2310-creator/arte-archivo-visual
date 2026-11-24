@@ -1,7 +1,7 @@
 # SPEC — ARTE / Archivo Visual v2
 
 > Documento de especificación (spec-driven development). Nada se implementa sin estar aquí.
-> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ · F1 ✅ · F2 ✅ · F3 ✅ · F4 ✅
+> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ · F1 ✅ · F2 ✅ · F3 ✅ · F4 ✅ · F5 ✅
 
 ---
 
@@ -91,8 +91,12 @@ Apps propias con iconos diseñados en el estilo de la época: **Fotos, Música, 
 - Grilla de videos con miniatura y duración; reproductor dentro del teléfono con opción de **girar a horizontal** (el teléfono rota con animación) y pantalla completa real.
 - **CA6.1** Si suena música y se reproduce un video, la música se pausa y se retoma al cerrar el video.
 
+- **Decisión F5:** si el video no trae `poster`, la portada se captura de un fotograma. Con marco (escritorio) el botón de giro acuesta el teléfono; en móvil real usa la pantalla completa nativa. El botón de inicio o de encendido primero devuelven el teléfono a vertical. Teclado: Espacio, ←/→ (±5 s), `r` girar, `f` pantalla completa, Esc.
+
 ### R7 — App Notas de voz
 - Lista estilo "Notas de voz" con forma de onda, fecha y duración. Se reproducen con el motor global (R5) pero se muestran con su propia UI compacta, no como canciones.
+
+- **Decisión F5:** la forma de onda se calcula del audio real. Tocar o arrastrar sobre la onda salta a ese punto. Las notas no abren el reproductor de Música (su propia interfaz compacta, como pide R7), pero sí aparecen en el bloqueo y siguen sonando fuera de la app.
 
 ### R8 — Ajustes, fondos y código secreto
 1. **Ajustes**: elegir fondo de pantalla (bloqueo e inicio) de una lista; activar/desactivar sonidos de UI. Se guarda en `localStorage`.

@@ -1,3 +1,4 @@
+import { focusSoft } from '../ui/focus.js';
 import { gsap } from 'gsap';
 import { emit, set } from '../state.js';
 
@@ -128,7 +129,7 @@ export function createLockScreen(screen, { home, onUnlocked }) {
       gsap.from([timeEl, dateEl], { y: -18, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'expo.out' });
       gsap.from(slide, { opacity: 0, duration: 0.6, delay: 0.15 });
     }
-    slide.focus({ preventScroll: true });
+    focusSoft(slide);
   }
 
   /** Apaga la pantalla (botón de encendido). */

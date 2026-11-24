@@ -1,3 +1,4 @@
+import { focusSoft } from '../../ui/focus.js';
 import { gsap } from 'gsap';
 import { engine } from '../../audio/engine.js';
 import { fmtTime } from '../../audio/library.js';
@@ -156,7 +157,7 @@ export function createNowPlaying(host) {
       gsap.fromTo(el, { yPercent: 100, y: 0 }, { yPercent: 0, duration: 0.45, ease: 'expo.out' });
       setTimeout(() => { if (isOpen) { gsap.killTweensOf(el); gsap.set(el, { yPercent: 0, y: 0 }); } }, 480);
     }
-    $('.np-play').focus({ preventScroll: true });
+    focusSoft($('.np-play'));
   }
 
   function close() {
