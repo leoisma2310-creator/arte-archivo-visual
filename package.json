@@ -1,0 +1,18 @@
+{
+  "name": "arte-archivo-visual",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "gen:audio": "node scripts/generate-test-media.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1"
+  }
+}
