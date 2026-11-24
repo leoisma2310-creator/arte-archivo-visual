@@ -1,37 +1,38 @@
 import './styles/tokens.css';
-import './styles/inventory.css';
-import { photos, albums, photoSrc } from './data/photos.js';
-import { tracks, musicAlbums, playlists, videos, voiceNotes, mediaSrc } from './data/media.js';
+import './styles/phone.css';
+import './styles/statusbar.css';
+import './styles/springboard.css';
+import './styles/app-shell.css';
 
-// F0: inventario para comprobar que todo el contenido carga desde /public y los archivos de datos.
+import './apps/index.js';
+import { createPhone } from './phone/phone.js';
+import { createStatusBar } from './phone/statusbar.js';
+import { createSpringboard } from './phone/springboard.js';
+import { createAppManager, getApp } from './phone/appManager.js';
+import { createAssistive } from './phone/assistive.js';
+
 const app = document.querySelector('#app');
-const pad = (n) => String(n).padStart(3, '0');
-
 app.innerHTML = `
-<main class="inv">
-  <h1>ARTE<br>INVENTARIO F0</h1>
-  <p>${photos.length} fotos · ${albums.length} álbum(es) · ${tracks.length} pistas · ${musicAlbums.length} álbumes · ${playlists.length} playlists · ${videos.length} video(s) · ${voiceNotes.length} notas de voz</p>
+  <header class="site-header">
+    <a class="wordmark" href="./"><span>Archivo visual / Vol. 01</span><strong>ARTE</strong></a>
+    <div class="meta"><span>Unidad de memoria 01</span><span>2008 — 2026</span></div>
+  </header>
+  <main class="stage" id="stage"></main>
+`;
 
-  <h2>Fotos</h2>
-  <div class="inv-grid">
-    ${photos.map((p, i) => `<figure><img src="${photoSrc(p)}" alt="${p.title}" loading="lazy"><figcaption>${pad(i + 1)} · ${p.title}</figcaption></figure>`).join('')}
-  </div>
+const parts = createPhone(app.querySelector('#stage'));
+createStatusBar(parts.statusbar);
 
-  <h2>Pistas</h2>
-  <div class="inv-list">
-    ${tracks.map((t) => `<div class="inv-row"><img src="${mediaSrc.cover(t.cover)}" alt=""><span>${t.title} — ${t.artist}</span><audio controls preload="none" src="${mediaSrc.track(t)}"></audio></div>`).join('')}
-  </div>
+let manager;
+const springboard = createSpringboard(parts.home, {
+  getApp,
+  launch: (id, params, origin) => manager.open(id, params, origin)
+});
 
-  <h2>Playlists</h2>
-  <div class="inv-list">
-    ${playlists.map((pl) => `<div class="inv-row"><img src="${mediaSrc.cover(pl.cover)}" alt=""><span>${pl.title}</span><span>${pl.trackIds.length} pistas</span></div>`).join('')}
-  </div>
+manager = createAppManager({
+  ...parts,
+  findIcon: springboard.findIcon,
+  onHomeWhenIdle: () => springboard.setPage(0)
+});
 
-  <h2>Notas de voz</h2>
-  <div class="inv-list">
-    ${voiceNotes.map((n) => `<div class="inv-row"><span>🎙</span><span>${n.title} · ${n.date}</span><audio controls preload="none" src="${mediaSrc.voice(n)}"></audio></div>`).join('')}
-  </div>
-
-  <h2>Videos</h2>
-  ${videos.map((v) => `<p>${v.title}</p><video controls preload="metadata" src="${mediaSrc.video(v)}"></video>`).join('')}
-</main>`;
+createAssistive(() => manager.pressHome());

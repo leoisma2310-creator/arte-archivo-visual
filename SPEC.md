@@ -1,7 +1,7 @@
 # SPEC — ARTE / Archivo Visual v2
 
 > Documento de especificación (spec-driven development). Nada se implementa sin estar aquí.
-> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ completada
+> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ · F1 ✅
 
 ---
 
@@ -50,6 +50,8 @@ Apps propias con iconos diseñados en el estilo de la época: **Fotos, Música, 
 
 - **CA2.1** Abrir una app hace zoom desde el icono; cerrar (botón de inicio, swipe arriba o Esc) vuelve al icono.
 - **CA2.2** Barra de estado con hora real, batería y señal.
+- **Decisión F1:** las fotos también aparecen como iconos en las páginas del inicio (evolución del concepto original); tocar una abre Fotos en esa foto. Dock: Fotos, Música, Videos, Ajustes.
+- **Decisión F1:** en móvil real (sin botón físico) hay un botón flotante arrastrable tipo AssistiveTouch que hace de botón de inicio. Las animaciones de apertura/cierre se pueden interrumpir.
 
 ### R3 — App Fotos (galería de fotos)
 1. Vista de **álbumes** y vista **"Todas"** en grilla tipo Fotos de iOS 9.
