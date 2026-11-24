@@ -8,7 +8,7 @@ export function createStatusBar(el) {
       <span class="sb-carrier">ARTE</span>
       <svg class="sb-wifi" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.5 5.6 8.9a3.4 3.4 0 0 1 4.8 0L8 11.5Zm-4.1-4.3L2.6 5.8a7.6 7.6 0 0 1 10.8 0l-1.3 1.4a5.7 5.7 0 0 0-8.2 0ZM1.3 4.4 0 3a11.3 11.3 0 0 1 16 0l-1.3 1.4a9.4 9.4 0 0 0-13.4 0Z" fill="currentColor"/></svg>
     </div>
-    <time class="sb-time"></time>
+    <div class="sb-center"><time class="sb-time"></time><svg class="sb-lock" viewBox="0 0 9 12" aria-label="Bloqueado"><path d="M2 5V3.5a2.5 2.5 0 0 1 5 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/><rect y="5" width="9" height="7" rx="1.2" fill="currentColor"/></svg></div>
     <div class="sb-right">
       <span class="sb-percent">87 %</span>
       <span class="sb-battery" aria-hidden="true"><i></i></span>
@@ -47,4 +47,5 @@ export function createStatusBar(el) {
   // Color del texto según la app abierta (claro sobre fondo, oscuro sobre apps blancas)
   on('statusbar:style', (style) => { el.dataset.style = style; });
   el.dataset.style = 'light';
+  on('lock:change', (s) => el.toggleAttribute('data-locked', s !== 'unlocked'));
 }

@@ -3,19 +3,29 @@ import './styles/phone.css';
 import './styles/statusbar.css';
 import './styles/springboard.css';
 import './styles/app-shell.css';
+import './styles/lockscreen.css';
+import './styles/intro.css';
 
 import './apps/index.js';
 import { createPhone } from './phone/phone.js';
 import { createStatusBar } from './phone/statusbar.js';
 import { createSpringboard } from './phone/springboard.js';
 import { createAppManager, getApp } from './phone/appManager.js';
+import { createLockScreen } from './phone/lockscreen.js';
 import { createAssistive } from './phone/assistive.js';
+import { runIntro, enterHome } from './intro/intro.js';
 
 const app = document.querySelector('#app');
 app.innerHTML = `
-  <header class="site-header">
-    <a class="wordmark" href="./"><span>Archivo visual / Vol. 01</span><strong>ARTE</strong></a>
-    <div class="meta"><span>Unidad de memoria 01</span><span>2008 — 2026</span></div>
+  <header class="site-header" id="siteHeader">
+    <a class="wordmark" href="./">
+      <span class="reveal"><span>Archivo visual / Vol. 01</span></span>
+      <strong class="reveal"><span>ARTE</span></strong>
+    </a>
+    <div class="meta">
+      <span class="reveal"><span>Unidad de memoria 01</span></span>
+      <span class="reveal"><span>2008 — 2026</span></span>
+    </div>
   </header>
   <main class="stage" id="stage"></main>
 `;
@@ -35,4 +45,25 @@ manager = createAppManager({
   onHomeWhenIdle: () => springboard.setPage(0)
 });
 
-createAssistive(() => manager.pressHome());
+const wallpaper = parts.screen.querySelector('.wallpaper');
+const lock = createLockScreen(parts.screen, {
+  home: parts.home,
+  onUnlocked: () => { if (!manager.current) enterHome(parts.home, wallpaper); }
+});
+
+// Botón de inicio: enciende la pantalla si está apagada; con bloqueo da una pista; si no, inicio normal.
+const pressHome = () => {
+  if (lock.state === 'off') lock.wake();
+  else if (lock.state === 'locked') lock.nudge();
+  else manager.pressHome();
+};
+parts.homeButton.addEventListener('click', pressHome);
+createAssistive(pressHome);
+
+// Botón de encendido: apaga / enciende.
+parts.phone.querySelector('[data-hw="power"]').addEventListener('click', () => {
+  if (lock.state === 'off') lock.wake();
+  else lock.sleep();
+});
+
+runIntro({ phone: parts.phone, screen: parts.screen, lock, header: app.querySelector('#siteHeader') });

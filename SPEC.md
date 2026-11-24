@@ -1,7 +1,7 @@
 # SPEC — ARTE / Archivo Visual v2
 
 > Documento de especificación (spec-driven development). Nada se implementa sin estar aquí.
-> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ · F1 ✅
+> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ · F1 ✅ · F2 ✅
 
 ---
 
@@ -44,6 +44,8 @@ Cada requisito tiene criterios de aceptación (CA) verificables.
 - **CA1.2** Botón/tecla "saltar intro"; en visitas repetidas (sessionStorage) la intro se acorta.
 - **CA1.3** Con `prefers-reduced-motion` se usan fundidos simples, sin movimiento.
 - **CA1.4** Se puede desbloquear con ratón, dedo y teclado (Enter/Espacio).
+- **Decisión F2:** "Saltar intro" (botón o Esc) lleva directo al inicio desbloqueado. Un clic sin arrastrar en el bloqueo da un empujón de pista, como iOS.
+- **Decisión F2:** botón de encendido del marco apaga/enciende la pantalla; el botón de inicio enciende la pantalla apagada. La hora del bloqueo se reemplaza por un candado en la barra de estado.
 
 ### R2 — Pantalla de inicio (springboard)
 Apps propias con iconos diseñados en el estilo de la época: **Fotos, Música, Videos, Notas de voz, Ajustes** (+ la app oculta del R8). Dock inferior con 4 apps. Varias páginas con puntos indicadores y swipe (se conserva la lógica actual).

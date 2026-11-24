@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { emit, set } from '../state.js';
+import { emit, get, set } from '../state.js';
 
 /**
  * Registro de apps + animación de apertura/cierre con zoom desde el icono (CA2.1).
@@ -12,7 +12,7 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 export function registerApp(def) { registry.set(def.id, def); }
 export function getApp(id) { return registry.get(id); }
 
-export function createAppManager({ screen, home, appLayer, homeButton, findIcon, onHomeWhenIdle }) {
+export function createAppManager({ screen, home, appLayer, findIcon, onHomeWhenIdle }) {
   let current = null; // { def, el, params, origin }
   let closing = false; // las animaciones son interrumpibles: nunca se ignora un toque
   const wallpaper = screen.querySelector('.wallpaper');
@@ -132,9 +132,8 @@ export function createAppManager({ screen, home, appLayer, homeButton, findIcon,
   }
 
   const pressHome = () => (current && !closing ? close() : onHomeWhenIdle?.());
-  homeButton.addEventListener('click', pressHome);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && current && !closing) { e.preventDefault(); close(); }
+    if (e.key === 'Escape' && current && !closing && get('lock') === 'unlocked') { e.preventDefault(); close(); }
   });
 
   return { open, close, pressHome, get current() { return current?.def.id ?? null; } };

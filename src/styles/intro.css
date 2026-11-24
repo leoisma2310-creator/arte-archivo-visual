@@ -1,0 +1,54 @@
+/* ---------- Arranque ---------- */
+.boot {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 40);
+  color: #fff;
+}
+.boot-logo {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: calc(var(--u) * 44);
+  letter-spacing: -.06em;
+  transform: translateY(calc(var(--u) * 20));
+}
+.boot-bar {
+  width: calc(var(--u) * 150);
+  height: calc(var(--u) * 4);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .22);
+  overflow: hidden;
+  transform: translateY(calc(var(--u) * 40));
+}
+.boot-bar i {
+  display: block;
+  height: 100%;
+  background: #fff;
+  border-radius: inherit;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.boot-skip {
+  position: absolute;
+  bottom: calc(var(--u) * 22);
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 10);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .45);
+  cursor: pointer;
+  padding: calc(var(--u) * 10);
+}
+.boot-skip:hover, .boot-skip:focus-visible { color: #fff; }
+
+/* Líneas de texto que se revelan (máscara) */
+.reveal { display: block; overflow: hidden; }
+.reveal > span { display: block; }

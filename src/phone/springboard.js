@@ -1,5 +1,5 @@
 import { photos, photoSrc } from '../data/photos.js';
-import { emit, on } from '../state.js';
+import { emit, get, on } from '../state.js';
 
 const PER_PAGE = 16; // 4 × 4
 const DOCK = ['photos', 'music', 'videos', 'settings'];
@@ -106,7 +106,7 @@ export function createSpringboard(el, { getApp, launch }) {
   let appOpen = false;
   on('app:change', (id) => { appOpen = Boolean(id); });
   document.addEventListener('keydown', (e) => {
-    if (appOpen || e.target.closest?.('input, textarea')) return;
+    if (appOpen || get('lock') !== 'unlocked' || e.target.closest?.('input, textarea')) return;
     if (e.key === 'ArrowRight') setPage(page + 1);
     if (e.key === 'ArrowLeft') setPage(page - 1);
   });

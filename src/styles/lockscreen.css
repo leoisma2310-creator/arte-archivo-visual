@@ -1,0 +1,92 @@
+/* ---------- Pantalla de bloqueo ---------- */
+.lock {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  color: #fff;
+  touch-action: pan-y;
+  cursor: grab;
+  overflow: hidden;
+}
+.lock:active { cursor: grabbing; }
+.lock::before { /* su propio fondo: tapa el inicio y cualquier app abierta */
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * -20);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,.1) 45%, rgba(0,0,0,.45)),
+    var(--wallpaper) center / cover no-repeat;
+}
+.lock-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--u) * 20) 0 calc(var(--u) * 34);
+}
+.lock-clock { margin-top: calc(var(--u) * 36); text-align: center; }
+.lock-time {
+  display: block;
+  font-family: "Helvetica Neue", -apple-system, Helvetica, Arial, sans-serif;
+  font-weight: 100;
+  font-size: calc(var(--u) * 88);
+  line-height: 1;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 calc(var(--u) * 12) rgba(0,0,0,.25);
+}
+.lock-date {
+  margin: calc(var(--u) * 6) 0 0;
+  font-size: calc(var(--u) * 18);
+  font-weight: 300;
+}
+.lock-date::first-letter { text-transform: uppercase; }
+.lock-media { flex: 1; width: 100%; }
+
+.lock-slide {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  border: 0;
+  background: none;
+  padding: calc(var(--u) * 10) calc(var(--u) * 16);
+  cursor: inherit;
+  font-size: calc(var(--u) * 22);
+  font-weight: 300;
+  color: #fff;
+}
+.lock-slide:focus-visible { outline: calc(var(--u) * 1.5) solid rgba(255,255,255,.7); outline-offset: calc(var(--u) * 2); border-radius: calc(var(--u) * 8); }
+.lock-chevron { font-size: calc(var(--u) * 30); line-height: 1; opacity: .6; transform: translateY(calc(var(--u) * -2)); }
+.lock-shimmer {
+  background: linear-gradient(100deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,.45) 40%, #fff 50%, rgba(255,255,255,.45) 60%, rgba(255,255,255,.45) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.6s linear infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+
+/* Pantalla apagada: por encima de todo salvo el arranque */
+.screen-off {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: #000;
+  pointer-events: none;
+}
+
+/* Candado en la barra de estado mientras está bloqueado */
+.sb-lock { display: none; width: calc(var(--u) * 9); height: calc(var(--u) * 12); }
+.statusbar[data-locked] { color: #fff; }
+.statusbar[data-locked] .sb-time { display: none; }
+.statusbar[data-locked] .sb-lock { display: block; }
+
+/* El botón de encendido es interactivo */
+.hw-power { cursor: pointer; transition: transform .1s ease; }
+.hw-power:active { transform: translateX(calc(var(--u) * -1.5)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lock-shimmer { animation: none; color: #fff; }
+}
