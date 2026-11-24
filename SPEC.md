@@ -1,7 +1,7 @@
 # SPEC — ARTE / Archivo Visual v2
 
 > Documento de especificación (spec-driven development). Nada se implementa sin estar aquí.
-> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ · F1 ✅ · F2 ✅
+> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ · F1 ✅ · F2 ✅ · F3 ✅
 
 ---
 
@@ -64,6 +64,9 @@ Apps propias con iconos diseñados en el estilo de la época: **Fotos, Música, 
 - **CA3.1** Las 24 fotos actuales de `/images` aparecen sin tocar código, solo con `photos.js`.
 - **CA3.2** Carga diferida (lazy) y miniaturas; el visor no salta de tamaño al cargar.
 - **CA3.3** Flechas del teclado navegan en el visor.
+- **Decisión F3:** pestañas "Fotos" (todas) y "Álbumes"; el álbum oculto aparece en Álbumes solo tras el código secreto (F6). Visor estilo iOS 9: fondo blanco con barras; un toque pasa a modo inmersivo (negro, sin barras ni barra de estado). Zoom con doble toque, pellizco o rueda; arrastrar hacia abajo cierra; tecla `i` o botón ⓘ muestra la información (incluye archivo y dimensiones).
+- **Decisión F3:** las miniaturas y dimensiones se generan solas (`npm run gen:thumbs`, también antes de `dev` y `build`) con `sharp`. Al añadir fotos nuevas no hay que hacer nada más que editar `photos.js`.
+- **Decisión F3:** los cambios de estado (abrir/cerrar apps, desbloqueo, intro) se fijan con temporizadores y no dependen de que termine una animación.
 
 ### R4 — App Música (reproductor)
 1. Biblioteca con pestañas: **Playlists, Álbumes, Canciones**.

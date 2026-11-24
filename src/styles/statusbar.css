@@ -62,3 +62,4 @@
 }
 .sb-battery.charging i { background: #4cd964; }
 .sb-battery.low i { background: #ff3b30; }
+.statusbar[data-style="hidden"] { opacity: 0; transition: opacity .25s ease; }

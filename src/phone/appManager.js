@@ -60,16 +60,27 @@ export function createAppManager({ screen, home, appLayer, findIcon, onHomeWhenI
     home.inert = true;
 
     const g = geometry(originEl);
-    const done = () => { gsap.set(el, { clearProps: 'transform,borderRadius,opacity' }); el.querySelector('[autofocus], button, a, [tabindex]')?.focus({ preventScroll: true }); };
+    // El estado final se fija con un temporizador: no depende de que la animación termine
+    // (pestañas en segundo plano o equipos lentos pueden ralentizar requestAnimationFrame).
+    const done = () => {
+      if (current?.el !== el || closing) return;
+      gsap.killTweensOf(el);
+      gsap.set(el, { clearProps: 'transform,borderRadius,opacity' });
+      gsap.killTweensOf(home);
+      gsap.set(home, { opacity: 0 });
+      el.querySelector('[autofocus], button, a, [tabindex]')?.focus({ preventScroll: true });
+    };
 
     if (reduced()) {
-      gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.15, onComplete: done });
+      gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.15 });
       gsap.to(home, { opacity: 0, duration: 0.15 });
+      setTimeout(done, 180);
       return;
     }
     gsap.fromTo(el,
       { x: g.x, y: g.y, scaleX: g.sx, scaleY: g.sy, borderRadius: g.radius, opacity: 0.2 },
-      { x: 0, y: 0, scaleX: 1, scaleY: 1, borderRadius: 0, opacity: 1, duration: 0.5, ease: 'expo.out', onComplete: done });
+      { x: 0, y: 0, scaleX: 1, scaleY: 1, borderRadius: 0, opacity: 1, duration: 0.5, ease: 'expo.out' });
+    setTimeout(done, 540);
     gsap.to(home, { scale: 2.2, opacity: 0, transformOrigin: `${g.ox} ${g.oy}`, duration: 0.45, ease: 'expo.out' });
     gsap.to(wallpaper, { scale: 1.12, duration: 0.5, ease: 'expo.out' });
   }
@@ -85,17 +96,27 @@ export function createAppManager({ screen, home, appLayer, findIcon, onHomeWhenI
     emit('statusbar:style', 'light');
     home.inert = false;
 
-    const finish = () => { teardown(); closing = false; origin?.closest('.sb-icon')?.focus({ preventScroll: true }); };
+    const finish = () => {
+      if (current?.el !== el) return; // otra app se abrió mientras tanto
+      gsap.killTweensOf([home, wallpaper]);
+      gsap.set(home, { clearProps: 'transform,opacity' });
+      gsap.set(wallpaper, { scale: 1 });
+      teardown();
+      closing = false;
+      origin?.closest('.sb-icon')?.focus({ preventScroll: true });
+    };
 
     if (reduced()) {
-      gsap.to(el, { opacity: 0, duration: 0.15, onComplete: finish });
+      gsap.to(el, { opacity: 0, duration: 0.15 });
       gsap.to(home, { opacity: 1, scale: 1, duration: 0.15 });
+      setTimeout(finish, 180);
       return;
     }
     gsap.to(el, { x: g.x, y: g.y, scaleX: g.sx, scaleY: g.sy, borderRadius: g.radius, duration: 0.42, ease: 'expo.out' });
-    gsap.to(el, { opacity: 0, duration: 0.2, delay: 0.16, onComplete: finish });
-    gsap.fromTo(home, { scale: 2.2, opacity: 0, transformOrigin: `${g.ox} ${g.oy}` }, { scale: 1, opacity: 1, duration: 0.5, ease: 'expo.out' });
-    gsap.to(wallpaper, { scale: 1, duration: 0.5, ease: 'expo.out' });
+    gsap.to(el, { opacity: 0, duration: 0.2, delay: 0.16 });
+    gsap.fromTo(home, { scale: 2.2, opacity: 0, transformOrigin: `${g.ox} ${g.oy}` }, { scale: 1, opacity: 1, duration: 0.42, ease: 'expo.out' });
+    gsap.to(wallpaper, { scale: 1, duration: 0.42, ease: 'expo.out' });
+    setTimeout(finish, 440);
   }
 
   function teardown() {

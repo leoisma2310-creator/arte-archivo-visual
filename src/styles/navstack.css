@@ -1,0 +1,97 @@
+/* Apps con pila de navegación: la barra de navegación se extiende bajo la barra de estado */
+.app-view.has-stack { padding-top: 0; }
+.app-view.has-stack .ios-nav { margin-top: 0; }
+
+.nav-stack { position: relative; flex: 1; overflow: hidden; }
+.nav-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: inherit;
+  background-color: #efeff4;
+  box-shadow: calc(var(--u) * -4) 0 calc(var(--u) * 16) rgba(0, 0, 0, .12);
+}
+.app-view[data-theme="dark"] .nav-page { background-color: #000; }
+.nav-page .ios-content { padding-top: 0; }
+
+.ios-nav .nav-left, .ios-nav .nav-right { display: flex; align-items: center; min-width: 0; }
+.ios-nav .nav-right { justify-content: flex-end; }
+.ios-nav h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(var(--u) * 200); }
+.nav-back, .nav-btn {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 5);
+  border: 0;
+  background: none;
+  padding: calc(var(--u) * 6) calc(var(--u) * 4);
+  color: var(--ios-blue);
+  font-size: calc(var(--u) * 17);
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: calc(var(--u) * 110);
+}
+.nav-back span { overflow: hidden; text-overflow: ellipsis; }
+.nav-back svg { width: calc(var(--u) * 12); height: calc(var(--u) * 21); flex: none; }
+.nav-back:active, .nav-btn:active { opacity: .3; }
+
+/* Barra de pestañas */
+.ios-tabbar {
+  flex: 0 0 auto;
+  display: flex;
+  height: calc(var(--u) * 49);
+  background: rgba(248, 248, 248, .94);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 calc(var(--u) * -.5) 0 rgba(0, 0, 0, .25);
+  position: relative;
+  z-index: 2;
+}
+.app-view[data-theme="dark"] .ios-tabbar { background: rgba(20, 20, 20, .94); box-shadow: 0 calc(var(--u) * -.5) 0 rgba(255, 255, 255, .15); }
+.ios-tabbar button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 2);
+  border: 0;
+  background: none;
+  color: #929292;
+  font-size: calc(var(--u) * 10);
+  cursor: pointer;
+}
+.ios-tabbar button svg { width: calc(var(--u) * 28); height: calc(var(--u) * 28); }
+.ios-tabbar button.active { color: var(--ios-blue); }
+
+/* Listas estilo tabla */
+.ios-list { background: #fff; margin: 0; padding: 0; list-style: none; }
+.app-view[data-theme="dark"] .ios-list { background: #000; }
+.ios-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: calc(var(--u) * 8) calc(var(--u) * 15);
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  position: relative;
+}
+.ios-row::after { /* separador con sangría */
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * 15);
+  right: 0;
+  bottom: 0;
+  height: calc(var(--u) * .5);
+  background: #c8c7cc;
+}
+.ios-row:active { background: #d9d9d9; }
+.app-view[data-theme="dark"] .ios-row:active { background: #222; }
+.ios-row-text { flex: 1; min-width: 0; display: grid; gap: calc(var(--u) * 2); }
+.ios-row-title { font-size: calc(var(--u) * 17); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ios-row-sub { font-size: calc(var(--u) * 13); color: #8e8e93; }
+.ios-row-chevron { width: calc(var(--u) * 8); height: calc(var(--u) * 13); color: #c7c7cc; flex: none; }

@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { photos, photoSrc } from '../data/photos.js';
+import { photos, thumbSrc } from '../data/photos.js';
 import { emit } from '../state.js';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -73,7 +73,7 @@ export function runIntro({ phone, screen, lock, header }) {
 
   const urls = [
     `${import.meta.env.BASE_URL}wallpapers/fondo.webp`,
-    ...photos.filter((p) => !p.hidden).slice(0, 16).map(photoSrc)
+    ...photos.filter((p) => !p.hidden).slice(0, 16).map(thumbSrc)
   ];
   const loading = preload(urls, (p) => {
     gsap.to(fill, { scaleX: p, duration: 0.3, ease: 'power1.out', overwrite: true });

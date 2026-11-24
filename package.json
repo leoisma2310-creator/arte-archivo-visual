@@ -4,12 +4,16 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/generate-thumbs.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/generate-thumbs.mjs",
     "build": "vite build",
     "preview": "vite preview",
+    "gen:thumbs": "node scripts/generate-thumbs.mjs",
     "gen:audio": "node scripts/generate-test-media.mjs"
   },
   "devDependencies": {
+    "sharp": "^0.35.5",
     "vite": "^8.3.8"
   },
   "dependencies": {

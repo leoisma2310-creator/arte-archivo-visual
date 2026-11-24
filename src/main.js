@@ -3,6 +3,7 @@ import './styles/phone.css';
 import './styles/statusbar.css';
 import './styles/springboard.css';
 import './styles/app-shell.css';
+import './styles/navstack.css';
 import './styles/lockscreen.css';
 import './styles/intro.css';
 

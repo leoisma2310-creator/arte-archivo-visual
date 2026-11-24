@@ -105,10 +105,13 @@ export function createLockScreen(screen, { home, onUnlocked }) {
     setState('unlocked');
     const w = el.clientWidth;
     gsap.to(content, { x: reduced() ? 0 : w, opacity: 0, duration: reduced() ? 0.2 : 0.35, ease: 'power2.in' });
-    gsap.to(el, {
-      autoAlpha: 0, duration: 0.25, delay: reduced() ? 0 : 0.15,
-      onComplete: () => gsap.set(content, { x: 0, opacity: 1 })
-    });
+    gsap.to(el, { autoAlpha: 0, duration: 0.25, delay: reduced() ? 0 : 0.15 });
+    setTimeout(() => {
+      if (state !== 'unlocked') return;
+      gsap.killTweensOf([el, content]);
+      gsap.set(el, { autoAlpha: 0 });
+      gsap.set(content, { x: 0, opacity: 1 });
+    }, 450);
     onUnlocked?.();
   }
 

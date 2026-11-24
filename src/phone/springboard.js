@@ -1,4 +1,4 @@
-import { photos, photoSrc } from '../data/photos.js';
+import { photos, thumbSrc } from '../data/photos.js';
 import { emit, get, on } from '../state.js';
 
 const PER_PAGE = 16; // 4 × 4
@@ -24,7 +24,7 @@ export function createSpringboard(el, { getApp, launch }) {
     }
     const p = item.photo;
     return `<button class="sb-icon" type="button" data-app="photos" data-photo="${p.id}" aria-label="Abrir ${p.title}">
-      <span class="sb-glyph sb-glyph-photo"><img src="${photoSrc(p)}" alt="" loading="lazy" draggable="false"></span><span class="sb-label">${p.title}</span></button>`;
+      <span class="sb-glyph sb-glyph-photo"><img src="${thumbSrc(p)}" alt="" loading="lazy" draggable="false"></span><span class="sb-label">${p.title}</span></button>`;
   };
 
   el.innerHTML = `

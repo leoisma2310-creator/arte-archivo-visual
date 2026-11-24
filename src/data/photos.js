@@ -35,4 +35,14 @@ export const photos = files.map((file, i) => ({
 // Para personalizar una foto concreta sin reescribir la lista:
 // Object.assign(photos[0], { date: '2016-07-14', place: 'Bogotá', description: '...' });
 
-export const photoSrc = (photo) => `${import.meta.env.BASE_URL}images/${photo.file}`;
+// ---- No hace falta editar debajo de esta línea ----
+import meta from './photo-meta.json';
+
+const base = import.meta.env.BASE_URL;
+export const photoSrc = (photo) => `${base}images/${photo.file}`;
+/** Miniatura cuadrada generada por `npm run gen:thumbs` (cae a la original si no existe). */
+export const thumbSrc = (photo) => (meta[photo.file] ? `${base}thumbs/${meta[photo.file].thumb}` : photoSrc(photo));
+/** Proporción ancho/alto real de la foto (1 si se desconoce). */
+export const photoRatio = (photo) => (meta[photo.file] ? meta[photo.file].w / meta[photo.file].h : 1);
+/** Dimensiones reales { w, h } o null. */
+export const photoSize = (photo) => (meta[photo.file] ? { w: meta[photo.file].w, h: meta[photo.file].h } : null);
