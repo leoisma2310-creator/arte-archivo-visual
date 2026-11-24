@@ -5,8 +5,8 @@ import { engine } from '../../audio/engine.js';
 import { fmtTime } from '../../audio/library.js';
 import { g } from '../../audio/glyphs.js';
 import { emit, get, on, set } from '../../state.js';
+import { reducedMotion as reduced } from '../../ui/motion.js';
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isFramed = () => !window.matchMedia('(max-width: 767px)').matches; // en móvil real no hay marco
 const icon = {
   back15: '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 5a9 9 0 1 1-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 1.5 10 5l4 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="14" y="17.5" font-size="8" text-anchor="middle" fill="currentColor" font-family="Helvetica,Arial,sans-serif" font-weight="700">15</text></svg>',

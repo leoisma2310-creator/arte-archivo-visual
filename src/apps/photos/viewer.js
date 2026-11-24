@@ -2,8 +2,8 @@ import { gsap } from 'gsap';
 import { fromTo } from '../../ui/anim.js';
 import { photoSrc, thumbSrc, photoRatio, photoSize } from '../../data/photos.js';
 import { emit, get } from '../../state.js';
+import { reducedMotion as reduced } from '../../ui/motion.js';
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MAX_ZOOM = 4;
 const fmtDate = (d) => {
   if (!d) return '';

@@ -11,6 +11,7 @@ const SECRET_KEY = 'arte:secret';
 const volatile = new Set(['airplane', 'flashlight']);
 const defaults = {
   sfx: true,
+  fullMotion: false,
   brightness: 1,
   airplane: false,
   wifi: true,

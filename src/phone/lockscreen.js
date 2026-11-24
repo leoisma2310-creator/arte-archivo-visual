@@ -1,8 +1,8 @@
 import { focusSoft } from '../ui/focus.js';
 import { gsap } from 'gsap';
 import { emit, set } from '../state.js';
+import { reducedMotion as reduced } from '../ui/motion.js';
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
  * Pantalla de bloqueo + pantalla apagada (R1).

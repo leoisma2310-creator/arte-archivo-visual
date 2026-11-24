@@ -5,8 +5,8 @@ import { g } from '../audio/glyphs.js';
 import { emit, get, on } from '../state.js';
 import { getPref, setPref } from '../system/prefs.js';
 import { focusSoft } from '../ui/focus.js';
+import { reducedMotion as reduced } from '../ui/motion.js';
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ic = {
   airplane: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-1.8l-8-5V3.5a1.5 1.5 0 0 0-3 0v5.2l-8 5v1.8l8-2.4v5.1l-2.2 1.6v1.4l3.7-1 3.7 1v-1.4L13 18.2v-5.1z" fill="currentColor"/></svg>',
   wifi: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5 9 16.3a4.2 4.2 0 0 1 6 0zm-5-5.2-1.7-1.8a9.5 9.5 0 0 1 13.4 0L17 14.3a7 7 0 0 0-10 0zM3.6 10.7 2 9a14 14 0 0 1 20 0l-1.6 1.7a11.7 11.7 0 0 0-16.8 0z" fill="currentColor"/></svg>',

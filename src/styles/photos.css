@@ -163,6 +163,5 @@
 .vw-info dt { color: #8e8e93; text-transform: uppercase; }
 .vw-info dd { margin: 0; overflow-wrap: anywhere; }
 
-@media (prefers-reduced-motion: reduce) {
-  .vw-top, .vw-bottom, .vw-info, .vw-bg { transition: none; }
-}
+/* Movimiento reducido (sistema, salvo «Animaciones completas» en Ajustes) */
+.reduce-motion .vw-top, .reduce-motion .vw-bottom, .reduce-motion .vw-info, .reduce-motion .vw-bg { transition: none; }

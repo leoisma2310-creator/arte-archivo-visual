@@ -87,6 +87,5 @@
 .hw-power { cursor: pointer; transition: transform .1s ease; }
 .hw-power:active { transform: translateX(calc(var(--u) * -1.5)); }
 
-@media (prefers-reduced-motion: reduce) {
-  .lock-shimmer { animation: none; color: #fff; }
-}
+/* Movimiento reducido (sistema, salvo «Animaciones completas» en Ajustes) */
+.reduce-motion .lock-shimmer { animation: none; color: #fff; }

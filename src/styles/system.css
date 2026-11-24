@@ -209,6 +209,5 @@
 .am-cc::after { content: ""; position: absolute; left: 8px; right: 8px; top: 11px; height: 2px; background: #fff; box-shadow: 0 5px 0 #fff, 0 10px 0 #fff; }
 .am-lock::after { content: ""; position: absolute; left: 11px; right: 11px; top: 15px; bottom: 9px; border-radius: 2px; background: #fff; }
 
-@media (prefers-reduced-motion: reduce) {
-  .banner, .fx-dim, .fx-torch { transition: none; }
-}
+/* Movimiento reducido (sistema, salvo «Animaciones completas» en Ajustes) */
+.reduce-motion .banner, .reduce-motion .fx-dim, .reduce-motion .fx-torch { transition: none; }

@@ -1,9 +1,11 @@
-import { get } from '../state.js';
+import { get, on } from '../state.js';
+import { reducedMotion } from '../ui/motion.js';
 
 /**
  * Cursor personalizado (R11): punto + anillo con etiqueta según lo que hay debajo
  * (VER, ABRIR, PLAY, ARRASTRA) e inclinación 3D sutil del teléfono siguiendo al ratón.
- * Se desactiva en pantallas táctiles y con movimiento reducido (CA11.1).
+ * Solo con ratón y sin movimiento reducido (CA11.1); se enciende/apaga en vivo si cambia
+ * la opción del sistema o «Animaciones completas» en Ajustes.
  */
 const LABELS = [
   ['[data-cursor="play"], .np-play, .lm-play, .cc-play, .vn-play, .vp-play, .mu-mini-play', 'Play'],
@@ -14,10 +16,7 @@ const LABELS = [
 
 export function initCursor({ stage, tiltTarget }) {
   const fine = window.matchMedia('(pointer: fine)');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!fine.matches || reduced.matches) return;
-
-  document.documentElement.classList.add('has-cursor');
+  const root = document.documentElement;
   document.body.insertAdjacentHTML('beforeend', '<div class="cur-ring" aria-hidden="true"><span></span></div><div class="cur-dot" aria-hidden="true"></div>');
   const ring = document.querySelector('.cur-ring');
   const dot = document.querySelector('.cur-dot');
@@ -26,24 +25,24 @@ export function initCursor({ stage, tiltTarget }) {
   const p = { x: innerWidth / 2, y: innerHeight / 2, rx: innerWidth / 2, ry: innerHeight / 2 };
   const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
   let visible = false;
-  let alive = true;
+  let enabled = false;
+  let raf = 0;
 
   window.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
+    if (!enabled || e.pointerType !== 'mouse') return;
     p.x = e.clientX;
     p.y = e.clientY;
-    if (!visible) { visible = true; p.rx = p.x; p.ry = p.y; document.documentElement.classList.add('cursor-in'); }
-    // inclinación: -1..1 respecto al centro del escenario
+    if (!visible) { visible = true; p.rx = p.x; p.ry = p.y; root.classList.add('cursor-in'); }
     const r = stage.getBoundingClientRect();
     tilt.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
     tilt.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
   }, { passive: true });
-  document.addEventListener('pointerleave', () => { visible = false; document.documentElement.classList.remove('cursor-in'); tilt.tx = 0; tilt.ty = 0; });
+  document.addEventListener('pointerleave', () => { visible = false; root.classList.remove('cursor-in'); tilt.tx = 0; tilt.ty = 0; });
   window.addEventListener('pointerdown', () => ring.classList.add('down'));
   window.addEventListener('pointerup', () => ring.classList.remove('down'));
 
-  // Etiqueta según el elemento bajo el cursor
   document.addEventListener('pointerover', (e) => {
+    if (!enabled) return;
     const t = e.target;
     let text = '';
     for (const [sel, txt] of LABELS) { if (t.closest?.(sel)) { text = txt; break; } }
@@ -58,7 +57,6 @@ export function initCursor({ stage, tiltTarget }) {
     p.ry += (p.y - p.ry) * 0.2;
     dot.style.transform = `translate(${p.x}px, ${p.y}px)`;
     ring.style.transform = `translate(${p.rx}px, ${p.ry}px)`;
-    // Inclinación del teléfono (no mientras está girado en horizontal)
     const flat = get('landscape');
     tilt.x += ((flat ? 0 : tilt.tx) - tilt.x) * 0.06;
     tilt.y += ((flat ? 0 : tilt.ty) - tilt.y) * 0.06;
@@ -67,12 +65,25 @@ export function initCursor({ stage, tiltTarget }) {
       tiltTarget.style.setProperty('--glare-x', `${50 + tilt.x * 30}%`);
       tiltTarget.style.setProperty('--glare-y', `${30 + tilt.y * 30}%`);
     }
-    if (alive) requestAnimationFrame(frame);
+    raf = enabled ? requestAnimationFrame(frame) : 0;
   };
-  requestAnimationFrame(frame);
 
-  // Si cambia a táctil o a movimiento reducido, se apaga
-  const off = () => { alive = false; document.documentElement.classList.remove('has-cursor', 'cursor-in'); ring.remove(); dot.remove(); if (tiltTarget) tiltTarget.style.transform = ''; };
-  fine.addEventListener?.('change', (e) => { if (!e.matches) off(); });
-  reduced.addEventListener?.('change', (e) => { if (e.matches) off(); });
+  const update = () => {
+    const should = fine.matches && !reducedMotion();
+    if (should === enabled) return;
+    enabled = should;
+    root.classList.toggle('has-cursor', enabled);
+    if (enabled) {
+      if (!raf) raf = requestAnimationFrame(frame);
+    } else {
+      visible = false;
+      root.classList.remove('cursor-in');
+      cancelAnimationFrame(raf);
+      raf = 0;
+      if (tiltTarget) tiltTarget.style.transform = '';
+    }
+  };
+  update();
+  fine.addEventListener?.('change', update);
+  on('motion:change', update);
 }

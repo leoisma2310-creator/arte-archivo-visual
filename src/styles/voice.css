@@ -53,4 +53,5 @@
 }
 .vn-record span::after { content: ""; position: absolute; inset: calc(var(--u) * 6); border-radius: 50%; background: var(--rec); }
 
-@media (prefers-reduced-motion: reduce) { .vn-item.open .vn-body { animation: none; } }
+/* Movimiento reducido (sistema, salvo «Animaciones completas» en Ajustes) */
+.reduce-motion .vn-item.open .vn-body { animation: none; }

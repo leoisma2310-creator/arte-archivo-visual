@@ -2,8 +2,8 @@ import { gsap } from 'gsap';
 import { fromTo } from '../ui/anim.js';
 import { photos, thumbSrc } from '../data/photos.js';
 import { emit } from '../state.js';
+import { reducedMotion as reduced } from '../ui/motion.js';
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SEEN_KEY = 'arte:booted';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 

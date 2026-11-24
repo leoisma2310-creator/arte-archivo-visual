@@ -79,3 +79,4 @@ button.st-row { cursor: pointer; }
 .st-actions button:nth-child(3) { border-radius: 0 0 calc(var(--u) * 12) calc(var(--u) * 12); }
 .st-actions .st-cancel { margin-top: calc(var(--u) * 8); border-radius: calc(var(--u) * 12); font-weight: 600; }
 .st-actions button:active { background: rgba(220, 220, 220, .95); }
+.st-motion-sub { font-size: calc(var(--u) * 12); }

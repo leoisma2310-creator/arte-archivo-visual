@@ -5,8 +5,8 @@ import { engine } from '../../audio/engine.js';
 import { fmtTime } from '../../audio/library.js';
 import { g } from '../../audio/glyphs.js';
 import { on, emit } from '../../state.js';
+import { reducedMotion as reduced } from '../../ui/motion.js';
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 /** Pantalla "Ahora suena" (R4.2): hoja que sube desde abajo. */

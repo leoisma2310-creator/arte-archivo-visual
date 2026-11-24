@@ -42,7 +42,7 @@ Cada requisito tiene criterios de aceptación (CA) verificables.
 
 - **CA1.1** La intro dura ≤ 4 s hasta la pantalla de bloqueo en conexión normal.
 - **CA1.2** Botón/tecla "saltar intro"; en visitas repetidas (sessionStorage) la intro se acorta.
-- **CA1.3** Con `prefers-reduced-motion` se usan fundidos simples, sin movimiento.
+- **CA1.3** Con `prefers-reduced-motion` se usan fundidos simples, sin movimiento. Ajustes › «Animaciones completas» permite ignorar esa opción del sistema (por defecto se respeta).
 - **CA1.4** Se puede desbloquear con ratón, dedo y teclado (Enter/Espacio).
 - **Decisión F2:** "Saltar intro" (botón o Esc) lleva directo al inicio desbloqueado. Un clic sin arrastrar en el bloqueo da un empujón de pista, como iOS.
 - **Decisión F2:** botón de encendido del marco apaga/enciende la pantalla; el botón de inicio enciende la pantalla apagada. La hora del bloqueo se reemplaza por un candado en la barra de estado.

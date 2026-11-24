@@ -101,6 +101,5 @@
   backdrop-filter: blur(20px) saturate(1.6);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sb-track { transition: none !important; }
-}
+/* Movimiento reducido (sistema, salvo «Animaciones completas» en Ajustes) */
+.reduce-motion .sb-track { transition: none !important; }

@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { fromTo } from '../../ui/anim.js';
+import { reducedMotion as reduced } from '../../ui/motion.js';
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const chevron = '<svg viewBox="0 0 12 21" aria-hidden="true"><path d="M10.5 1.5 1.5 10.5l9 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /**

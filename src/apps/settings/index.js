@@ -10,6 +10,7 @@ import { videos } from '../../data/media.js';
 import { get, on } from '../../state.js';
 import { getPref, setPref, hideSecret } from '../../system/prefs.js';
 import { createNavStack } from '../ui/navstack.js';
+import { systemReducesMotion } from '../../ui/motion.js';
 import '../../styles/settings.css';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -22,6 +23,7 @@ const glyph = {
   sound: '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#fff"/><path d="M15 9a4 4 0 0 1 0 6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
   brightness: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="#fff"/></svg>',
   info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 11v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="8" r="1.2" fill="#fff"/></svg>',
+  motion: '<svg viewBox="0 0 24 24"><path d="M3 15c3-6 6-6 9 0s6 6 9 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
   key: '<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M11.5 12H20m-2.5 0v3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
 };
 const toggle = (key, label) => `<label class="st-switch"><input type="checkbox" role="switch" data-pref="${key}" aria-label="${label}"${getPref(key) ? ' checked' : ''}><span></span></label>`;
@@ -53,6 +55,7 @@ registerApp({
           <div class="st-group">
             <button class="ios-row st-row" type="button" data-push="wallpaper">${badge('#34aadc', glyph.wallpaper)}<span class="ios-row-text"><span class="ios-row-title">Fondo de pantalla</span></span>${chevron}</button>
             <div class="ios-row st-row">${badge('#ff2d55', glyph.sound)}<span class="ios-row-text"><span class="ios-row-title">Sonidos</span></span>${toggle('sfx', 'Sonidos de interfaz')}</div>
+            <div class="ios-row st-row">${badge('#34c759', glyph.motion)}<span class="ios-row-text"><span class="ios-row-title">Animaciones completas</span><span class="ios-row-sub st-motion-sub">${systemReducesMotion() ? 'Ignora «reducir movimiento» de tu sistema' : 'Tu sistema ya muestra todas las animaciones'}</span></span>${toggle('fullMotion', 'Animaciones completas')}</div>
             <div class="ios-row st-row st-bright">${badge('#5856d6', glyph.brightness)}<input class="np-range st-range" type="range" min="20" max="100" value="${Math.round(getPref('brightness') * 100)}" aria-label="Brillo"></div>
           </div>
           <div class="st-group">
@@ -87,7 +90,7 @@ registerApp({
       });
       // Sincroniza si cambian desde el Centro de control
       inst.offs.push(
-        ...['airplane', 'wifi', 'sfx'].map((k) => on(`pref:${k}`, (v) => { const i = content.querySelector(`input[data-pref="${k}"]`); if (i) i.checked = v; })),
+        ...['airplane', 'wifi', 'sfx', 'fullMotion'].map((k) => on(`pref:${k}`, (v) => { const i = content.querySelector(`input[data-pref="${k}"]`); if (i) i.checked = v; })),
         on('pref:brightness', (v) => { range.value = Math.round(v * 100); fill(); }),
         on('secret:change', paintSecret)
       );

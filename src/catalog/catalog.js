@@ -7,10 +7,10 @@ import { engine } from '../audio/engine.js';
 import { emit, get, on } from '../state.js';
 import { getPref } from '../system/prefs.js';
 import { getApp } from '../phone/appManager.js';
+import { reducedMotion as reduced } from '../ui/motion.js';
 
 const appName = (id) => getApp(id)?.name ?? id;
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const pad = (n) => String(n).padStart(3, '0');
 const visible = photos.filter((p) => !p.hidden);

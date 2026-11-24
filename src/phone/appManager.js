@@ -2,6 +2,7 @@ import { focusSoft } from '../ui/focus.js';
 import { gsap } from 'gsap';
 import { fromTo } from '../ui/anim.js';
 import { emit, get, set } from '../state.js';
+import { reducedMotion as reduced } from '../ui/motion.js';
 
 /**
  * Registro de apps + animación de apertura/cierre con zoom desde el icono (CA2.1).
@@ -9,7 +10,6 @@ import { emit, get, set } from '../state.js';
  * Una app es: { id, name, icon, theme: 'light'|'dark', mount(el, params), update?(params), unmount?(el) }
  */
 const registry = new Map();
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function registerApp(def) { registry.set(def.id, def); }
 export function getApp(id) { return registry.get(id); }
