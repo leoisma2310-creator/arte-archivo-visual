@@ -21,7 +21,7 @@ export function createPasscode(screen, lock) {
   screen.insertAdjacentHTML('beforeend', `
     <div class="pc" hidden role="dialog" aria-label="Introducir código">
       <p class="pc-title">Introducir código</p>
-      <div class="pc-dots" aria-live="polite">${'<i></i>'.repeat(code.length)}</div>
+      <div class="pc-dots" role="status" aria-live="polite">${'<i></i>'.repeat(code.length)}</div>
       <div class="pc-pad">
         ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button class="pc-key" type="button" data-n="${n}"><b>${n}</b><small>${LETTERS[n - 1]}</small></button>`).join('')}
         <span></span><button class="pc-key" type="button" data-n="0"><b>0</b><small></small></button><span></span>
@@ -39,7 +39,7 @@ export function createPasscode(screen, lock) {
   const paint = () => {
     dots.forEach((d, i) => d.classList.toggle('on', i < entry.length));
     el.querySelector('.pc-dots').setAttribute('aria-label', `${entry.length} de ${code.length} dígitos`);
-    el.querySelector('.pc-del').textContent = entry ? 'Borrar' : '';
+    el.querySelector('.pc-del').style.visibility = entry ? 'visible' : 'hidden';
   };
 
   function open() {

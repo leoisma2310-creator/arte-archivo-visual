@@ -156,3 +156,14 @@
 /* Sin barras de desplazamiento visibles dentro del teléfono (como iOS) */
 .screen * { scrollbar-width: none; }
 .screen *::-webkit-scrollbar { display: none; }
+
+/* Móvil real: respetar zonas seguras (muesca / barra de inicio) y sin desplazamiento de página */
+@media (max-width: 767px) {
+  html, body { overflow: hidden; overscroll-behavior: none; height: 100%; }
+  .screen {
+    inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    width: auto;
+    height: auto;
+  }
+  .phone { --u: calc((100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)) / 375); }
+}

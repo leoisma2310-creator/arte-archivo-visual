@@ -4,6 +4,8 @@
   --mute: #8a8780;
   --line: rgba(242, 240, 235, 0.16);
   --ios-blue: #007aff;
+  --ios-blue-text: #006ce2; /* mismo azul, oscurecido para contraste AA sobre blanco */
+  --ios-gray-text: #6b6b6f; /* gris secundario con contraste AA sobre blanco */
   --font-ui: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);

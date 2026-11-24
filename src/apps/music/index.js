@@ -35,7 +35,7 @@ registerApp({
         <div class="mu-stack" data-stack="songs" hidden></div>
       </div>
       <div class="mu-mini" hidden>
-        <button class="mu-mini-open" type="button" aria-label="Abrir Ahora suena">
+        <button class="mu-mini-open" type="button" title="Abrir Ahora suena">
           <span class="mu-mini-cover"></span>
           <span class="mu-mini-text"><strong></strong><small></small></span>
         </button>

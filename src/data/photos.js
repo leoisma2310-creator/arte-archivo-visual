@@ -42,6 +42,8 @@ const base = import.meta.env.BASE_URL;
 export const photoSrc = (photo) => `${base}images/${photo.file}`;
 /** Miniatura cuadrada generada por `npm run gen:thumbs` (cae a la original si no existe). */
 export const thumbSrc = (photo) => (meta[photo.file] ? `${base}thumbs/${meta[photo.file].thumb}` : photoSrc(photo));
+/** Miniatura pequeña para los iconos del inicio. */
+export const iconSrc = (photo) => (meta[photo.file] ? `${base}thumbs/sm/${meta[photo.file].thumb}` : thumbSrc(photo));
 /** Proporción ancho/alto real de la foto (1 si se desconoce). */
 export const photoRatio = (photo) => (meta[photo.file] ? meta[photo.file].w / meta[photo.file].h : 1);
 /** Dimensiones reales { w, h } o null. */

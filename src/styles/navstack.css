@@ -25,7 +25,7 @@
   border: 0;
   background: none;
   padding: calc(var(--u) * 6) calc(var(--u) * 4);
-  color: var(--ios-blue);
+  color: var(--ios-blue-text);
   font-size: calc(var(--u) * 17);
   cursor: pointer;
   white-space: nowrap;
@@ -62,7 +62,7 @@
   cursor: pointer;
 }
 .ios-tabbar button svg { width: calc(var(--u) * 28); height: calc(var(--u) * 28); }
-.ios-tabbar button.active { color: var(--ios-blue); }
+.ios-tabbar button.active { color: var(--ios-blue-text); }
 
 /* Listas estilo tabla */
 .ios-list { background: #fff; margin: 0; padding: 0; list-style: none; }
@@ -93,5 +93,7 @@
 .app-view[data-theme="dark"] .ios-row:active { background: #222; }
 .ios-row-text { flex: 1; min-width: 0; display: grid; gap: calc(var(--u) * 2); }
 .ios-row-title { font-size: calc(var(--u) * 17); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ios-row-sub { font-size: calc(var(--u) * 13); color: #8e8e93; }
+.ios-row-sub { font-size: calc(var(--u) * 13); color: var(--ios-gray-text); }
+.app-view[data-theme="dark"] .ios-row-sub { color: #8e8e93; }
 .ios-row-chevron { width: calc(var(--u) * 8); height: calc(var(--u) * 13); color: #c7c7cc; flex: none; }
+.app-view[data-theme="dark"] .nav-back, .app-view[data-theme="dark"] .nav-btn { color: #0a84ff; }

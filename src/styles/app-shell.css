@@ -50,12 +50,12 @@
 }
 .ios-cell + .ios-cell { box-shadow: inset calc(var(--u) * 15) calc(var(--u) * .5) 0 #fff, inset 0 calc(var(--u) * .5) 0 #c8c7cc; }
 .app-view[data-theme="dark"] .ios-cell + .ios-cell { box-shadow: inset calc(var(--u) * 15) calc(var(--u) * .5) 0 #1c1c1e, inset 0 calc(var(--u) * .5) 0 #38383a; }
-.ios-cell-sub { font-size: calc(var(--u) * 14); color: #8e8e93; line-height: 1.4; }
-.ios-footnote { margin: 0; padding: 0 calc(var(--u) * 15); font-size: calc(var(--u) * 13); color: #8e8e93; line-height: 1.4; }
+.ios-cell-sub { font-size: calc(var(--u) * 14); color: var(--ios-gray-text); line-height: 1.4; }
+.ios-footnote { margin: 0; padding: 0 calc(var(--u) * 15); font-size: calc(var(--u) * 13); color: var(--ios-gray-text); line-height: 1.4; }
 
 .ios-preview { margin: 0 0 calc(var(--u) * 20); }
 .ios-preview img { width: 100%; max-height: calc(var(--u) * 360); object-fit: contain; background: #000; }
-.ios-preview figcaption { padding: calc(var(--u) * 8) calc(var(--u) * 15) 0; font-size: calc(var(--u) * 13); color: #8e8e93; }
+.ios-preview figcaption { padding: calc(var(--u) * 8) calc(var(--u) * 15) 0; font-size: calc(var(--u) * 13); color: var(--ios-gray-text); }
 
 /* Zona de gesto "deslizar arriba" para volver al inicio */
 .app-grabber {

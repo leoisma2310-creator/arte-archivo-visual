@@ -1,7 +1,7 @@
-import { photos, thumbSrc } from '../data/photos.js';
+import { photos, iconSrc } from '../data/photos.js';
 import { emit, get, on } from '../state.js';
 
-const PER_PAGE = 16; // 4 × 4
+const COLS = 4;
 const DOCK = ['photos', 'music', 'videos', 'settings'];
 
 /**
@@ -10,6 +10,16 @@ const DOCK = ['photos', 'music', 'videos', 'settings'];
  */
 export function createSpringboard(el, { getApp, launch }) {
   let pages = [];
+  let perPage = 16;
+  // Filas que caben según la altura real (en móviles altos caben más que en el marco 4 × 4)
+  const fitPerPage = () => {
+    const vp = el.querySelector('#sbPages');
+    if (!vp || !vp.clientHeight) return 16;
+    const u = el.clientWidth / 375;
+    const rowH = (60 + 5 + 14 + 14) * u; // icono + margen + etiqueta + separación
+    const rows = Math.max(4, Math.min(7, Math.floor((vp.clientHeight - 14 * u) / rowH)));
+    return rows * COLS;
+  };
   const buildPages = () => {
     const items = [
       { kind: 'app', id: 'voice' },
@@ -17,7 +27,7 @@ export function createSpringboard(el, { getApp, launch }) {
       ...photos.filter((p) => !p.hidden).map((photo) => ({ kind: 'photo', photo }))
     ];
     pages = [];
-    for (let i = 0; i < items.length; i += PER_PAGE) pages.push(items.slice(i, i + PER_PAGE));
+    for (let i = 0; i < items.length; i += perPage) pages.push(items.slice(i, i + perPage));
   };
 
   const iconHTML = (item) => {
@@ -28,7 +38,7 @@ export function createSpringboard(el, { getApp, launch }) {
     }
     const p = item.photo;
     return `<button class="sb-icon" type="button" data-app="photos" data-photo="${p.id}" aria-label="Abrir ${p.title}">
-      <span class="sb-glyph sb-glyph-photo"><img src="${thumbSrc(p)}" alt="" loading="lazy" draggable="false"></span><span class="sb-label">${p.title}</span></button>`;
+      <span class="sb-glyph sb-glyph-photo"><img src="${iconSrc(p)}" alt="" loading="lazy" draggable="false"></span><span class="sb-label">${p.title}</span></button>`;
   };
 
   el.innerHTML = `
@@ -60,8 +70,20 @@ export function createSpringboard(el, { getApp, launch }) {
     track.querySelectorAll('.sb-page').forEach((p, i) => p.inert = i !== page);
     emit('springboard:page', page);
   };
+  perPage = fitPerPage();
   renderPages();
   setPage(0, false);
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const next = fitPerPage();
+      if (next === perPage) return;
+      perPage = next;
+      renderPages();
+      setPage(Math.min(page, pages.length - 1), false);
+    }, 150);
+  });
   dotsEl.addEventListener('click', (e) => { const d = e.target.closest('.sb-dot'); if (d) setPage(Number(d.dataset.page)); });
   on('secret:change', () => { renderPages(); setPage(0, false); });
 

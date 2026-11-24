@@ -59,7 +59,7 @@ registerApp({
       <header class="ios-nav"><span></span><h1>Videos</h1><span></span></header>
       <div class="ios-content">
         <div class="vd-grid">${items.map((v, i) => `
-          <button class="vd-card" type="button" data-i="${i}" aria-label="Reproducir ${esc(v.title)}">
+          <button class="vd-card" type="button" data-i="${i}" title="Reproducir">
             <span class="vd-thumb">${v.poster ? `<img src="${v.poster}" alt="">` : ''}<span class="vd-dur"></span><span class="vd-play" aria-hidden="true"></span></span>
             <strong>${esc(v.title)}</strong>
             <small>${fmtDate(v.date)}</small>

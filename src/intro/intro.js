@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { fromTo } from '../ui/anim.js';
-import { photos, thumbSrc } from '../data/photos.js';
+import { photos, iconSrc } from '../data/photos.js';
 import { emit } from '../state.js';
 import { reducedMotion as reduced } from '../ui/motion.js';
 
@@ -74,7 +74,7 @@ export function runIntro({ phone, screen, lock, header }) {
 
   const urls = [
     `${import.meta.env.BASE_URL}wallpapers/fondo.webp`,
-    ...photos.filter((p) => !p.hidden).slice(0, 16).map(thumbSrc)
+    ...photos.filter((p) => !p.hidden).slice(0, 16).map(iconSrc)
   ];
   const loading = preload(urls, (p) => {
     gsap.to(fill, { scaleX: p, duration: 0.3, ease: 'power1.out', overwrite: true });

@@ -29,6 +29,7 @@ import { getPref, setPref } from './system/prefs.js';
 import { createCatalog } from './catalog/catalog.js';
 import { initCursor } from './catalog/cursor.js';
 import { on, get, emit } from './state.js';
+import { focusSoft } from './ui/focus.js';
 
 const app = document.querySelector('#app');
 app.innerHTML = `
@@ -69,7 +70,13 @@ manager = createAppManager({
 const wallpaper = parts.screen.querySelector('.wallpaper');
 const lock = createLockScreen(parts.screen, {
   home: parts.home,
-  onUnlocked: () => { if (!manager.current) enterHome(parts.home, wallpaper); }
+  onUnlocked: () => {
+    if (!manager.current) {
+      enterHome(parts.home, wallpaper);
+      // el foco pasa al primer icono para que Tab recorra el teléfono y no salte fuera
+      focusSoft(parts.home.querySelector('.sb-page:not([inert]) .sb-icon'));
+    }
+  }
 });
 
 createLockMedia(lock.mediaSlot);

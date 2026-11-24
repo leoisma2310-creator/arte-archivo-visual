@@ -74,20 +74,32 @@
 .sb-dots {
   display: flex;
   justify-content: center;
-  gap: calc(var(--u) * 9);
-  padding: calc(var(--u) * 10) 0;
+  padding: calc(var(--u) * 2) 0;
 }
-.sb-dot {
-  width: calc(var(--u) * 7);
-  height: calc(var(--u) * 7);
+.sb-dot { /* zona táctil de 24 × 24 con el punto pequeño dentro */
+  position: relative;
+  width: max(24px, calc(var(--u) * 24));
+  height: max(24px, calc(var(--u) * 24));
   padding: 0;
   border: 0;
+  background: none;
+  cursor: pointer;
+}
+.sb-dot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--u) * 7);
+  height: calc(var(--u) * 7);
+  margin: calc(var(--u) * -3.5) 0 0 calc(var(--u) * -3.5);
   border-radius: 50%;
   background: rgba(255, 255, 255, .35);
-  cursor: pointer;
   transition: background .25s ease;
 }
-.sb-dot.active { background: #fff; }
+.sb-dot.active::after { background: #fff; }
+.sb-dot:focus-visible { outline: none; }
+.sb-dot:focus-visible::after { box-shadow: 0 0 0 calc(var(--u) * 2) #fff; }
 
 .sb-dock {
   height: calc(var(--u) * 96);

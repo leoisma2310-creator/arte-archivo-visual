@@ -10,13 +10,18 @@
     "build": "vite build",
     "preview": "vite preview",
     "gen:thumbs": "node scripts/generate-thumbs.mjs",
-    "gen:audio": "node scripts/generate-test-media.mjs"
+    "gen:audio": "node scripts/generate-test-media.mjs",
+    "gen:icons": "node scripts/generate-icons.mjs"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "sharp": "^0.35.5",
     "vite": "^8.3.8"
   },
   "dependencies": {
     "gsap": "^3.15.1"
+  },
+  "engines": {
+    "node": ">=20.19"
   }
 }

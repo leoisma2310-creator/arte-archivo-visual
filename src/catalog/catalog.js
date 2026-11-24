@@ -52,7 +52,7 @@ export function createCatalog(stage) {
       </section>
       <section class="cat-now">
         <header class="cat-head"><span class="reveal"><span>Ahora suena</span></span><span class="reveal"><span class="cat-now-state">En silencio</span></span></header>
-        <button class="cat-now-main" type="button" data-cursor="play" aria-label="Reproducir o pausar">
+        <button class="cat-now-main" type="button" data-cursor="play" title="Reproducir o pausar">
           <strong class="cat-now-title">—</strong>
           <small class="cat-now-sub">Abre Música en el teléfono</small>
           <canvas class="cat-wave" aria-hidden="true"></canvas>

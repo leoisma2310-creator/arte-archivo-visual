@@ -17,7 +17,7 @@ export function createLockScreen(screen, { home, onUnlocked }) {
           <p class="lock-date"></p>
         </div>
         <div class="lock-media" id="lockMedia"></div>
-        <button class="lock-slide" type="button" aria-label="Desbloquear (desliza a la derecha, o pulsa Enter)">
+        <button class="lock-slide" type="button" aria-label="desliza para desbloquear (o pulsa Enter)">
           <span class="lock-chevron" aria-hidden="true">›</span><span class="lock-shimmer">desliza para desbloquear</span>
         </button>
       </div>

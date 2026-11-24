@@ -43,7 +43,7 @@
   font-size: calc(var(--u) * 10);
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, .45);
+  color: rgba(255, 255, 255, .7);
   cursor: pointer;
   padding: calc(var(--u) * 10);
 }

@@ -109,9 +109,9 @@ registerApp({
             <figure><img src="${getPref('wpLock')}" alt=""><figcaption>Bloqueo</figcaption></figure>
             <figure><img src="${getPref('wpHome')}" alt=""><figcaption>Inicio</figcaption></figure>
           </div>
-          <h3 class="st-head">Fondos</h3>
+          <h2 class="st-head">Fondos</h2>
           <div class="st-wp-grid">${builtIn.map(cell).join('')}</div>
-          <h3 class="st-head">Fotos</h3>
+          <h2 class="st-head">Fotos</h2>
           <div class="st-wp-grid">${fromPhotos.map((w, i) => cell(w, i + builtIn.length)).join('')}</div>`;
         content.addEventListener('click', (e) => {
           const b = e.target.closest('.st-wp');

@@ -1,7 +1,7 @@
 # SPEC — ARTE / Archivo Visual v2
 
 > Documento de especificación (spec-driven development). Nada se implementa sin estar aquí.
-> Estado: **APROBADO** · Fecha: 2026-11-23 · F0 ✅ · F1 ✅ · F2 ✅ · F3 ✅ · F4 ✅ · F5 ✅ · F6 ✅ · F7 ✅
+> Estado: **COMPLETADO** · Fecha: 2026-11-23 · F0–F8 ✅
 
 ---
 
@@ -140,6 +140,15 @@ Clic de bloqueo/desbloqueo, teclado numérico, obturador, apertura de app. Sinte
 - **Navegadores:** Chrome, Edge, Firefox, Safari (últimas 2 versiones), iOS Safari y Chrome Android.
 - **Sin backend, sin rastreo**, sin cookies.
 - **Idioma:** español.
+
+### Resultado F8 (medido)
+
+- **Lighthouse móvil** (build de producción): Rendimiento 93 · Accesibilidad 100 · Buenas prácticas 100 · SEO 100. LCP 3,0 s: casi todo es la intro de arranque (intencionada).
+- **JS:** 61 KB gzip en total, GSAP incluido (límite: 150 KB sin GSAP).
+- **axe-core** (WCAG 2.2 AA) en bloqueo, código, inicio, centro de control y todas las apps con sus subpantallas: sin violaciones reales.
+- **Decisión F8:** los grises, el azul y el rosa de la época se oscurecieron lo justo para contraste AA sobre blanco (`--ios-gray-text`, `--ios-blue-text`, acento de Música); en fondos oscuros se mantienen los originales.
+- **Decisión F8:** el inicio calcula cuántas filas de iconos caben (de 4 a 7) según la altura real; los iconos usan miniaturas de 132 px. Zonas seguras (muesca) respetadas en móvil. Icono propio, manifiesto web y meta etiquetas para «Añadir a pantalla de inicio».
+- **Publicación:** `netlify.toml` y `vercel.json` listos (build, carpeta `dist`, caché de recursos). Instrucciones en `README.md`.
 
 ## 5. Arquitectura
 

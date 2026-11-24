@@ -70,7 +70,9 @@ export function createAppManager({ screen, home, appLayer, findIcon, onHomeWhenI
       gsap.set(el, { clearProps: 'transform,borderRadius,opacity' });
       gsap.killTweensOf(home);
       gsap.set(home, { opacity: 0 });
-      focusSoft(el.querySelector('[autofocus], button, a, [tabindex]'));
+      // si la app abrió directamente un diálogo interno (visor, Ahora suena), el foco va ahí
+      const inner = [...el.querySelectorAll('[role="dialog"]')].find((d) => !d.hidden);
+      if (!inner?.contains(document.activeElement)) focusSoft(inner?.querySelector('button') || el.querySelector('[autofocus], button, a, [tabindex]'));
     };
 
     if (reduced()) {

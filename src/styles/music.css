@@ -1,5 +1,5 @@
 /* ---------- App Música (acento rosado de la época) ---------- */
-.app-music { --accent: #ff2d55; background: #fff; }
+.app-music { --accent: #d6244a; background: #fff; } /* rosa de la época, ajustado a contraste AA */
 .app-music .nav-page { background-color: #fff; }
 .app-music .nav-back, .app-music .nav-btn { color: var(--accent); }
 .app-music .ios-tabbar button.active { color: var(--accent); }
@@ -14,7 +14,7 @@
   flex: none;
   overflow: hidden;
   background: linear-gradient(160deg, #e9e9ee, #d1d1d6);
-  color: #8e8e93;
+  color: var(--ios-gray-text);
   border-radius: calc(var(--u) * 3);
 }
 .mu-cover img { width: 100%; height: 100%; object-fit: cover; }
@@ -25,8 +25,8 @@
 .mu-cover.grid { width: 100%; aspect-ratio: 1; box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 8) rgba(0,0,0,.12); }
 
 .mu-track { min-height: calc(var(--u) * 56); }
-.mu-num { width: calc(var(--u) * 22); text-align: center; color: #8e8e93; font-size: calc(var(--u) * 15); font-variant-numeric: tabular-nums; }
-.mu-dur { color: #8e8e93; font-size: calc(var(--u) * 14); font-variant-numeric: tabular-nums; }
+.mu-num { width: calc(var(--u) * 22); text-align: center; color: var(--ios-gray-text); font-size: calc(var(--u) * 15); font-variant-numeric: tabular-nums; }
+.mu-dur { color: var(--ios-gray-text); font-size: calc(var(--u) * 14); font-variant-numeric: tabular-nums; }
 .mu-track.is-current .ios-row-title { color: var(--accent); }
 .mu-track.is-current .mu-num { visibility: hidden; }
 
@@ -45,7 +45,7 @@
 .mu-detail h2 { margin: 0; font-size: calc(var(--u) * 19); font-weight: 600; line-height: 1.15; }
 .mu-detail p { margin: 0; font-size: calc(var(--u) * 14); }
 .mu-accent { color: var(--accent); }
-.mu-muted { color: #8e8e93; }
+.mu-muted { color: var(--ios-gray-text); }
 .mu-shuffle-all {
   display: inline-flex;
   align-items: center;
@@ -68,7 +68,7 @@
 .mu-album-grid { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 18) calc(var(--u) * 14); padding: calc(var(--u) * 16) calc(var(--u) * 15); }
 .mu-album { display: grid; gap: calc(var(--u) * 3); border: 0; background: none; padding: 0; text-align: left; cursor: pointer; color: inherit; }
 .mu-album strong { margin-top: calc(var(--u) * 4); font-size: calc(var(--u) * 14); font-weight: 500; }
-.mu-album small { font-size: calc(var(--u) * 13); color: #8e8e93; }
+.mu-album small { font-size: calc(var(--u) * 13); color: var(--ios-gray-text); }
 .mu-album:active { opacity: .6; }
 
 /* ---------- Mini-reproductor ---------- */
@@ -102,13 +102,13 @@
   color: inherit;
   cursor: pointer;
 }
-.mu-mini-cover { width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: calc(var(--u) * 3); overflow: hidden; flex: none; background: #e5e5ea; display: grid; place-items: center; color: #8e8e93; }
+.mu-mini-cover { width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: calc(var(--u) * 3); overflow: hidden; flex: none; background: #e5e5ea; display: grid; place-items: center; color: var(--ios-gray-text); }
 .mu-mini-cover img { width: 100%; height: 100%; object-fit: cover; }
 .mu-mini-cover svg { width: 60%; }
 .mu-mini-text { min-width: 0; display: grid; }
 .mu-mini-text strong, .mu-mini-text small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mu-mini-text strong { font-size: calc(var(--u) * 15); font-weight: 500; }
-.mu-mini-text small { font-size: calc(var(--u) * 13); color: #8e8e93; }
+.mu-mini-text small { font-size: calc(var(--u) * 13); color: var(--ios-gray-text); }
 .mu-mini-btn { width: calc(var(--u) * 40); height: calc(var(--u) * 40); padding: calc(var(--u) * 9); border: 0; background: none; color: #000; cursor: pointer; flex: none; }
 .mu-mini-btn svg { width: 100%; height: 100%; }
 .mu-mini-btn:active { opacity: .3; }
@@ -143,14 +143,14 @@
 }
 .np-art-inner img { width: 100%; height: 100%; object-fit: cover; grid-area: 1 / 1; }
 .np-art-inner img[hidden] { display: none; }
-.np-art-empty { grid-area: 1 / 1; width: 40%; color: #8e8e93; }
+.np-art-empty { grid-area: 1 / 1; width: 40%; color: var(--ios-gray-text); }
 .np-art-inner img:not([hidden]) + .np-art-empty { display: none; }
 
 .np-scrub { width: 100%; }
-.np-times { display: flex; justify-content: space-between; font-size: calc(var(--u) * 11); color: #8e8e93; font-variant-numeric: tabular-nums; margin-top: calc(var(--u) * 2); }
+.np-times { display: flex; justify-content: space-between; font-size: calc(var(--u) * 11); color: var(--ios-gray-text); font-variant-numeric: tabular-nums; margin-top: calc(var(--u) * 2); }
 .np-meta { width: 100%; text-align: center; display: grid; gap: calc(var(--u) * 3); margin: calc(var(--u) * 10) 0 calc(var(--u) * 8); }
 .np-title { font-size: calc(var(--u) * 19); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.np-sub { font-size: calc(var(--u) * 17); color: #ff2d55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-sub { font-size: calc(var(--u) * 17); color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .np-controls { display: flex; align-items: center; justify-content: space-between; width: calc(var(--u) * 230); margin: calc(var(--u) * 4) 0 calc(var(--u) * 14); }
 .np-btn { border: 0; background: none; padding: calc(var(--u) * 6); color: #000; cursor: pointer; display: grid; place-items: center; border-radius: 50%; }
@@ -160,7 +160,7 @@
 .np-btn:active { opacity: .3; }
 .np-btn:focus-visible, .np-mode:focus-visible, .np-close:focus-visible { outline: calc(var(--u) * 2) solid #ff2d55; outline-offset: calc(var(--u) * 2); }
 
-.np-volume { display: flex; align-items: center; gap: calc(var(--u) * 8); width: 100%; color: #8e8e93; }
+.np-volume { display: flex; align-items: center; gap: calc(var(--u) * 8); width: 100%; color: var(--ios-gray-text); }
 .np-volume svg { width: calc(var(--u) * 18); height: calc(var(--u) * 18); flex: none; }
 .np-volume .np-range { flex: 1; }
 
@@ -170,7 +170,7 @@
 .np-mode.on { opacity: 1; background: rgba(255, 45, 85, .12); }
 .np-one { display: none; position: absolute; right: calc(var(--u) * 1); top: calc(var(--u) * 1); font-size: calc(var(--u) * 9); font-weight: 700; }
 .np-repeat.one .np-one { display: block; }
-.np-queue { font-size: calc(var(--u) * 12); color: #8e8e93; }
+.np-queue { font-size: calc(var(--u) * 12); color: var(--ios-gray-text); }
 
 /* Deslizadores finos estilo iOS 9 */
 .np-range {
@@ -178,7 +178,7 @@
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: calc(var(--u) * 22);
+  height: calc(var(--u) * 28);
   margin: 0;
   background: transparent;
   cursor: pointer;
