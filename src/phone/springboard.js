@@ -3,7 +3,7 @@ import { emit, get, on } from '../state.js';
 const COLS = 4;
 const DOCK = ['photos', 'music', 'videos', 'settings'];
 /** Apps de la pantalla de inicio (las fotos viven solo dentro de la app Fotos). */
-const HOME = ['voice', 'lomo', 'notes', 'clock', 'calculator'];
+const HOME = ['voice', 'notes', 'clock', 'calculator'];
 
 /**
  * Pantalla de inicio: páginas con swipe, puntos indicadores y dock.

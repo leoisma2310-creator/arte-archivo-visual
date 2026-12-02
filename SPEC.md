@@ -52,8 +52,8 @@ Apps propias con iconos diseñados en el estilo de la época: **Fotos, Música, 
 
 - **CA2.1** Abrir una app hace zoom desde el icono; cerrar (botón de inicio, swipe arriba o Esc) vuelve al icono.
 - **CA2.2** Barra de estado con hora real, batería y señal.
-- ~~**Decisión F1:** las fotos también aparecen como iconos en las páginas del inicio.~~ **Cambio (2026-12-01):** el inicio solo muestra apps; las fotos viven en la app Fotos. Dock: Fotos, Música, Videos, Ajustes. Inicio: Notas de voz, Lomo, Notas, Reloj, Calculadora (+ Oculto tras el código).
-- **Cambio (2026-12-01) — estética:** todos los iconos rehechos en estilo skeuomórfico de mediados de los 2000/2010 (brillo curvo, cromo, texturas, guiños Y2K) y dock de repisa de cristal con reflejos. Apps nuevas: **Lomo** (filtros de fotografía experimental sobre las fotos del archivo, con sello de fecha y «Guardar»), **Notas** (cuero cosido y papel rayado; se guardan en el navegador), **Reloj** (esfera con bisel cromado y cronómetro) y **Calculadora** (teclas brillantes, también con teclado).
+- ~~**Decisión F1:** las fotos también aparecen como iconos en las páginas del inicio.~~ **Cambio (2026-12-01):** el inicio solo muestra apps; las fotos viven en la app Fotos. Dock: Fotos, Música, Videos, Ajustes. Inicio: Notas de voz, Notas, Reloj, Calculadora (+ Oculto tras el código).
+- **Cambio (2026-12-01) — estética:** todos los iconos rehechos en estilo skeuomórfico de mediados de los 2000/2010 (brillo curvo, cromo, texturas, guiños Y2K) y dock de repisa de cristal con reflejos. Apps nuevas: **Notas** (cuero cosido y papel rayado; se guardan en el navegador), **Reloj** (esfera con bisel cromado y cronómetro) y **Calculadora** (teclas brillantes, también con teclado). La app Lomo se añadió y luego se quitó a petición de Leo.
 - **Decisión F1:** en móvil real (sin botón físico) hay un botón flotante arrastrable tipo AssistiveTouch que hace de botón de inicio. Las animaciones de apertura/cierre se pueden interrumpir.
 
 ### R3 — App Fotos (galería de fotos)

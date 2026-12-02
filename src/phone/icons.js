@@ -84,21 +84,6 @@ export const icons = {
       <circle cx="46" cy="12" r="3" fill="#ff3b30"/>
     </g>`),
 
-  // Lomo: lente de cámara con reflejos iridiscentes (Y2K)
-  lomo: icon('ic-lo', `
-    <linearGradient id="ic-lo-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8ad8"/><stop offset=".5" stop-color="#9d8cff"/><stop offset="1" stop-color="#5ff0c8"/></linearGradient>
-    <radialGradient id="ic-lo-glass" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#5a4fd1"/><stop offset=".45" stop-color="#1a1440"/><stop offset=".8" stop-color="#05040c"/></radialGradient>
-    <linearGradient id="ic-lo-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9ecef"/><stop offset=".5" stop-color="#4b5058"/><stop offset="1" stop-color="#c4c9cf"/></linearGradient>
-    <linearGradient id="ic-lo-rainbow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4d6d"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#3bceac"/><stop offset="1" stop-color="#7b5cff"/></linearGradient>`, `
-    <rect width="60" height="60" fill="url(#ic-lo-bg)"/>
-    <g filter="url(#ic-lo-drop)">
-      <circle cx="30" cy="31" r="20" fill="#16161a"/><circle cx="30" cy="31" r="18.5" fill="none" stroke="url(#ic-lo-ring)" stroke-width="3"/>
-      <circle cx="30" cy="31" r="14.5" fill="none" stroke="url(#ic-lo-rainbow)" stroke-width="1.2" opacity=".85"/>
-      <circle cx="30" cy="31" r="12.5" fill="url(#ic-lo-glass)"/>
-      <ellipse cx="25" cy="25" rx="5.5" ry="3.4" fill="#fff" opacity=".55" transform="rotate(-35 25 25)"/>
-      <circle cx="35.5" cy="36.5" r="2" fill="#9af7ff" opacity=".6"/><circle cx="31" cy="31" r="3.2" fill="#000" opacity=".55"/>
-    </g>`, 0.4),
-
   // Notas: libreta amarilla con cuero cosido
   notes: icon('ic-no', `
     <linearGradient id="ic-no-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b3"/><stop offset="1" stop-color="#f3d65b"/></linearGradient>
