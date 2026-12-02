@@ -1,4 +1,5 @@
 import { registerApp } from '../../phone/appManager.js';
+import { icons } from '../../phone/icons.js';
 import { photos, thumbSrc } from '../../data/photos.js';
 import { secret } from '../../data/media.js';
 import { emit } from '../../state.js';
@@ -7,11 +8,7 @@ import { createViewer } from '../photos/viewer.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-export const hiddenIcon = `<svg viewBox="0 0 60 60"><defs><linearGradient id="ic-hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2e"/><stop offset="1" stop-color="#050506"/></linearGradient></defs>
-  <rect width="60" height="60" fill="url(#ic-hd)"/>
-  <path d="M22 27v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#ff3b30" stroke-width="3"/>
-  <rect x="18" y="27" width="24" height="18" rx="3" fill="#ff3b30"/>
-  <circle cx="30" cy="34.5" r="2.4" fill="#050506"/><rect x="29" y="35" width="2" height="5" fill="#050506"/></svg>`;
+export const hiddenIcon = icons.hidden;
 
 let inst = null;
 

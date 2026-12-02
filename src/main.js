@@ -33,7 +33,6 @@ const app = document.querySelector('#app');
 app.innerHTML = `
   <header class="site-header" id="siteHeader">
     <a class="wordmark" href="./">
-      <span class="reveal"><span>Archivo visual / Vol. 01</span></span>
       <strong class="reveal"><span>Vault</span></strong>
     </a>
     <div class="meta">

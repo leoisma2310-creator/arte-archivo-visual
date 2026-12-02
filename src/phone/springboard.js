@@ -1,12 +1,12 @@
-import { photos, iconSrc } from '../data/photos.js';
 import { emit, get, on } from '../state.js';
 
 const COLS = 4;
 const DOCK = ['photos', 'music', 'videos', 'settings'];
+/** Apps de la pantalla de inicio (las fotos viven solo dentro de la app Fotos). */
+const HOME = ['voice', 'lomo', 'notes', 'clock', 'calculator'];
 
 /**
  * Pantalla de inicio: páginas con swipe, puntos indicadores y dock.
- * Las fotos aparecen como "apps" (evolución del concepto original del sitio).
  */
 export function createSpringboard(el, { getApp, launch }) {
   let pages = [];
@@ -22,23 +22,17 @@ export function createSpringboard(el, { getApp, launch }) {
   };
   const buildPages = () => {
     const items = [
-      { kind: 'app', id: 'voice' },
-      ...(get('secret') ? [{ kind: 'app', id: 'hidden' }] : []), // aparece tras el código secreto
-      ...photos.filter((p) => !p.hidden).map((photo) => ({ kind: 'photo', photo }))
+      ...HOME.map((id) => ({ kind: 'app', id })),
+      ...(get('secret') ? [{ kind: 'app', id: 'hidden' }] : []) // aparece tras el código secreto
     ];
     pages = [];
     for (let i = 0; i < items.length; i += perPage) pages.push(items.slice(i, i + perPage));
   };
 
   const iconHTML = (item) => {
-    if (item.kind === 'app') {
-      const app = getApp(item.id);
-      return `<button class="sb-icon" type="button" data-app="${app.id}" aria-label="Abrir ${app.name}">
-        <span class="sb-glyph">${app.icon}</span><span class="sb-label">${app.name}</span></button>`;
-    }
-    const p = item.photo;
-    return `<button class="sb-icon" type="button" data-app="photos" data-photo="${p.id}" aria-label="Abrir ${p.title}">
-      <span class="sb-glyph sb-glyph-photo"><img src="${iconSrc(p)}" alt="" loading="lazy" draggable="false"></span><span class="sb-label">${p.title}</span></button>`;
+    const app = getApp(item.id);
+    return `<button class="sb-icon" type="button" data-app="${app.id}" aria-label="Abrir ${app.name}">
+      <span class="sb-glyph">${app.icon}</span><span class="sb-label">${app.name}</span></button>`;
   };
 
   el.innerHTML = `

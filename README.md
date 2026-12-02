@@ -1,4 +1,4 @@
-# ARTE · Archivo visual
+# Vault
 
 Un archivo personal de fotos y sonido de Leo, vivido a través de un teléfono de 2016.
 Especificación completa: [SPEC.md](SPEC.md).
@@ -75,7 +75,7 @@ npm run preview
 src/
   data/       ← lo que se edita: fotos, multimedia, fondos
   phone/      marco, bloqueo, inicio, centro de control, gestor de apps
-  apps/       Fotos, Música, Videos, Notas de voz, Ajustes, Oculto
+  apps/       Fotos, Música, Videos, Notas de voz, Ajustes, Lomo, Notas, Reloj, Calculadora, Oculto
   audio/      motor de audio global, sonidos de interfaz, ondas
   catalog/    catálogo exterior, cursor e inclinación
   intro/      arranque

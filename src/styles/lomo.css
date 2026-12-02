@@ -1,0 +1,128 @@
+/* ---------- Lomo: estética de cámara de película, metal cepillado y cinta de negativo ---------- */
+.app-lomo {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #2a2a2e, #0d0d0f);
+  color: #f2f0eb;
+}
+.lo-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: calc(var(--u) * 6) calc(var(--u) * 16) calc(var(--u) * 10);
+  background: linear-gradient(180deg, #4a4a50, #1f1f23);
+  box-shadow: inset 0 calc(var(--u) * -1) 0 rgba(0, 0, 0, .6), inset 0 calc(var(--u) * 1) 0 rgba(255, 255, 255, .15);
+  margin-top: calc(var(--u) * -20);
+  padding-top: calc(var(--u) * 26);
+}
+.lo-bar h1 {
+  margin: 0;
+  font-family: "Georgia", "Times New Roman", serif;
+  font-style: italic;
+  font-size: calc(var(--u) * 26);
+  letter-spacing: -.02em;
+  color: #f8f5ee;
+  text-shadow: 0 calc(var(--u) * -1) 0 rgba(0, 0, 0, .7), 0 calc(var(--u) * 1) 0 rgba(255, 255, 255, .15);
+}
+.lo-count { font-family: var(--font-mono); font-size: calc(var(--u) * 10); letter-spacing: .1em; text-transform: uppercase; color: #c9c5bb; }
+
+.lo-stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: calc(var(--u) * 12) calc(var(--u) * 10); touch-action: pan-y; }
+/* Cinta de negativo con perforaciones */
+.lo-film {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--u) * 18) calc(var(--u) * 6);
+  background:
+    radial-gradient(circle at 50% 50%, transparent calc(var(--u) * 2.6), #121214 calc(var(--u) * 2.8)) 0 calc(var(--u) * 4) / calc(var(--u) * 14) calc(var(--u) * 12) repeat-x,
+    radial-gradient(circle at 50% 50%, transparent calc(var(--u) * 2.6), #121214 calc(var(--u) * 2.8)) 0 calc(100% - var(--u) * 4) / calc(var(--u) * 14) calc(var(--u) * 12) repeat-x,
+    linear-gradient(180deg, #3b2a14, #2a1d0c);
+  border-radius: calc(var(--u) * 2);
+  box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 16) rgba(0, 0, 0, .6);
+}
+.lo-film::before, .lo-film::after { /* rótulos impresos del carrete */
+  position: absolute;
+  left: calc(var(--u) * 10);
+  font-family: var(--font-mono);
+  font-size: calc(var(--u) * 7);
+  letter-spacing: .2em;
+  color: #e8a33b;
+  opacity: .8;
+}
+.lo-film::before { content: "VAULT 400 ▸ 24"; top: calc(var(--u) * 7); }
+.lo-film::after { content: "▸ 12A   SAFETY FILM"; bottom: calc(var(--u) * 6); }
+.lo-frame { position: relative; max-width: 100%; max-height: 100%; line-height: 0; overflow: hidden; }
+.lo-img { max-width: 100%; max-height: calc(var(--u) * 340); width: auto; height: auto; object-fit: contain; display: block; }
+.lo-layers { position: absolute; inset: 0; pointer-events: none; }
+.lo-l { position: absolute; inset: 0; display: block; }
+.lo-vig { background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .9) 100%); }
+.lo-grain { background-size: calc(var(--u) * 120); mix-blend-mode: overlay; }
+.lo-scan { background: repeating-linear-gradient(180deg, rgba(0, 0, 0, .55) 0 1px, transparent 1px 3px); }
+.lo-leak { background: radial-gradient(circle at 8% 15%, rgba(255, 120, 40, .95), rgba(255, 40, 60, .45) 35%, transparent 70%); mix-blend-mode: screen; }
+.lo-duo { background: linear-gradient(135deg, #ff2bd6, #1ec8ff); mix-blend-mode: color; }
+.lo-stamp {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  font-size: calc(var(--u) * 13);
+  line-height: 1;
+  color: #ff8a1f;
+  text-shadow: 0 0 calc(var(--u) * 4) rgba(255, 120, 0, .8);
+  letter-spacing: .05em;
+}
+.lo-flash { animation: lo-flash .45s ease-out; }
+@keyframes lo-flash { from { filter: brightness(2.4); } }
+
+/* Botones de metal brillante */
+.lo-tools { display: flex; gap: calc(var(--u) * 8); padding: 0 calc(var(--u) * 12) calc(var(--u) * 10); }
+.lo-btn {
+  min-width: calc(var(--u) * 44);
+  height: calc(var(--u) * 36);
+  border: calc(var(--u) * 1) solid #08080a;
+  border-radius: calc(var(--u) * 7);
+  background: linear-gradient(180deg, #6a6a72 0%, #3a3a40 50%, #2a2a2f 51%, #1e1e22 100%);
+  box-shadow: inset 0 calc(var(--u) * 1) 0 rgba(255, 255, 255, .3), 0 calc(var(--u) * 1) 0 rgba(255, 255, 255, .08);
+  color: #fff;
+  font-size: calc(var(--u) * 14);
+  font-weight: 600;
+  text-shadow: 0 calc(var(--u) * -1) 0 rgba(0, 0, 0, .7);
+  cursor: pointer;
+}
+.lo-btn[data-act="prev"], .lo-btn[data-act="next"] { font-size: calc(var(--u) * 24); line-height: 1; }
+.lo-btn-wide { flex: 1; }
+.lo-btn-red { background: linear-gradient(180deg, #ff7a6b 0%, #d8322a 50%, #b51f18 51%, #8f140f 100%); }
+.lo-btn:active { filter: brightness(.75); }
+.lo-btn:disabled { opacity: .6; cursor: wait; }
+.lo-btn:focus-visible, .lo-chip:focus-visible { outline: calc(var(--u) * 2) solid #ffd23f; outline-offset: calc(var(--u) * 2); }
+
+/* Tira de filtros */
+.lo-strip {
+  display: flex;
+  gap: calc(var(--u) * 8);
+  overflow-x: auto;
+  padding: calc(var(--u) * 10) calc(var(--u) * 12) calc(var(--u) * 16);
+  background: linear-gradient(180deg, #18181b, #070708);
+  box-shadow: inset 0 calc(var(--u) * 1) 0 rgba(255, 255, 255, .08);
+  scroll-snap-type: x proximity;
+}
+.lo-chip { flex: none; display: grid; gap: calc(var(--u) * 5); justify-items: center; border: 0; background: none; padding: 0; color: #c9c5bb; cursor: pointer; scroll-snap-align: center; }
+.lo-chip-img {
+  position: relative;
+  width: calc(var(--u) * 58);
+  height: calc(var(--u) * 58);
+  border-radius: calc(var(--u) * 6);
+  overflow: hidden;
+  box-shadow: 0 0 0 calc(var(--u) * 2) #2a2a2f, 0 calc(var(--u) * 3) calc(var(--u) * 6) rgba(0, 0, 0, .6);
+}
+.lo-chip-img img { width: 100%; height: 100%; object-fit: cover; }
+.lo-chip-layers { position: absolute; inset: 0; }
+.lo-chip-layers .lo-stamp { display: none; }
+.lo-chip-name { font-size: calc(var(--u) * 10); font-weight: 600; letter-spacing: .04em; }
+.lo-chip.on .lo-chip-img { box-shadow: 0 0 0 calc(var(--u) * 2) #ffd23f, 0 0 calc(var(--u) * 12) rgba(255, 210, 63, .5); }
+.lo-chip.on .lo-chip-name { color: #ffd23f; }
+
+.reduce-motion .lo-flash { animation: none; }
