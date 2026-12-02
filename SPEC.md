@@ -127,6 +127,8 @@ Clic de bloqueo/desbloqueo, teclado numérico, obturador, apertura de app. Sinte
 - **Decisión F7:** tres columnas en escritorio ancho (ficha | teléfono | índice + Ahora suena); por debajo de 1180 px se oculta el índice y por debajo de 900 px también la ficha. El título de la ficha se ajusta solo al ancho sin partir palabras. La linterna oscurece toda la página salvo el haz y el teléfono. Hacer clic en una fila del índice abre esa foto en el teléfono.
 - **Decisión F7:** las animaciones "desde → hasta" fijan su estado inicial al instante (`src/ui/anim.js`) para que un navegador lento no deshaga el estado final.
 
+- **Cambio (2026-12-01):** a petición de Leo se quitaron la ficha de la izquierda y el índice + «Ahora suena» de la derecha. En escritorio queda solo el teléfono en el centro, la cabecera (título «Vault») y el pie de estado. Se mantienen el cursor, la inclinación y la linterna.
+
 ### R12 — Móvil real
 - Ancho < 768 px o dispositivo táctil: sin marco, la pantalla del teléfono ocupa el viewport (`100dvh`), el catálogo exterior se oculta o pasa a una sección inferior simple.
 - **CA12.1** Usable con una mano; sin scroll horizontal; zonas táctiles ≥ 44 px.

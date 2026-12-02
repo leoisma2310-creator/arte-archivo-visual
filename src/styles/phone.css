@@ -1,17 +1,15 @@
-/* ---------- Página exterior: catálogo | teléfono | índice ---------- */
+/* ---------- Página exterior: el teléfono en el centro ---------- */
 .stage {
   position: relative;
   min-height: 100dvh;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 72px);
+  place-items: center;
   padding: 72px clamp(20px, 3vw, 44px) 52px;
   overflow: hidden;
   background:
     radial-gradient(ellipse at 50% 40%, #1c1c1e 0%, var(--ink) 65%);
 }
-.phone-tilt { grid-column: 2; position: relative; z-index: 7; transform-style: flat; will-change: transform; }
+.phone-tilt { position: relative; z-index: 7; transform-style: flat; will-change: transform; }
 .stage::after { /* grano */
   content: "";
   position: fixed;

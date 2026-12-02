@@ -36,7 +36,7 @@ app.innerHTML = `
   <header class="site-header" id="siteHeader">
     <a class="wordmark" href="./">
       <span class="reveal"><span>Archivo visual / Vol. 01</span></span>
-      <strong class="reveal"><span>ARTE</span></strong>
+      <strong class="reveal"><span>Vault</span></strong>
     </a>
     <div class="meta">
       <span class="reveal"><span>Unidad de memoria 01</span></span>
@@ -89,8 +89,8 @@ createHardware(parts.screen, parts.phone);
 on('app:close', () => manager.close());
 on('lock:nudge', () => lock.nudge());
 
-// Catálogo vivo exterior + cursor e inclinación (F7)
-createCatalog(stage);
+// Pie de estado exterior + cursor e inclinación
+createCatalog();
 initCursor({ stage, tiltTarget: stage.querySelector('#phoneTilt') });
 
 // Botones exteriores: Centro de control y silencio (CA10.1)
