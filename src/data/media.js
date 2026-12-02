@@ -41,7 +41,15 @@ export const tracks = [
   { id: 'e21', file: 'farru-gsmin.mp3', title: 'farru G#min', artist: 'Leo', album: '', cover: 'ojos.svg' },
   { id: 'e22', file: 'ak.mp3', title: 'AK', artist: 'Leo', album: '', cover: 'ojos.svg' },
   { id: 'e23', file: 'fntwy.mp3', title: 'FNTWY', artist: 'Leo', album: '', cover: 'ojos.svg' },
-  { id: 'e24', file: 'drke-fsmin.mp3', title: 'DRKE F#min', artist: 'Leo', album: '', cover: 'ojos.svg' }
+  { id: 'e24', file: 'drke-fsmin.mp3', title: 'DRKE F#min', artist: 'Leo', album: '', cover: 'ojos.svg' },
+
+  // astro07 — beats de Leo
+  { id: 'e25', file: 'jerkino.mp3', title: 'jerkiño', artist: 'Leo', album: '', cover: 'astro07.svg' },
+  { id: 'e26', file: 'el-hombre-hace-planes-su-dios-se-rie.mp3', title: 'el hombre hace planes su dios se rie', artist: 'Leo', album: '', cover: 'astro07.svg' },
+  { id: 'e27', file: 'deprimido-en-el-antro.mp3', title: 'dEpriMIdo en el Antro', artist: 'Leo', album: '', cover: 'astro07.svg' },
+  { id: 'e28', file: 'waveradio88-00fm.mp3', title: 'WAVERADIO88.00FM', artist: 'Leo', album: '', cover: 'astro07.svg' },
+  { id: 'e29', file: 'alaikum-salaam.mp3', title: 'alaikum salaam', artist: 'Leo', album: '', cover: 'astro07.svg' },
+  { id: 'e30', file: 'futuree.mp3', title: 'futuree', artist: 'Leo', album: '', cover: 'astro07.svg' }
 ];
 
 export const musicAlbums = [
@@ -51,7 +59,8 @@ export const musicAlbums = [
 
 export const playlists = [
   { id: 'pl01', title: 'Noches', cover: 'pl01.svg', trackIds: ['t02', 't04', 't01'] },
-  { id: 'pl02', title: '👀', cover: 'ojos.svg', trackIds: ['e01', 'e02', 'e03', 'e04', 'e05', 'e06', 'e07', 'e08', 'e09', 'e10', 'e11', 'e12', 'e13', 'e14', 'e15', 'e16', 'e17', 'e18', 'e19', 'e20', 'e21', 'e22', 'e23', 'e24'] }
+  { id: 'pl02', title: '👀', cover: 'ojos.svg', trackIds: ['e01', 'e02', 'e03', 'e04', 'e05', 'e06', 'e07', 'e08', 'e09', 'e10', 'e11', 'e12', 'e13', 'e14', 'e15', 'e16', 'e17', 'e18', 'e19', 'e20', 'e21', 'e22', 'e23', 'e24'] },
+  { id: 'pl03', title: 'astro07', cover: 'astro07.svg', trackIds: ['e25', 'e26', 'e27', 'e07', 'e28', 'e29', 'e30'] }
 ];
 
 // poster: imagen opcional en /public/videos/ (si se deja vacío, se usa un fotograma del video)
