@@ -7,6 +7,7 @@
  *
  * Los archivos "prueba-*" son audios generados libres de derechos:
  * reemplázalos por los tuyos y cambia aquí título/artista/portada.
+ * Para convertir WAV a MP3 (mucho más ligero): npm run wav2mp3 -- "ruta/cancion.wav"
  */
 
 export const tracks = [
@@ -14,7 +15,33 @@ export const tracks = [
   { id: 't02', file: 'prueba-02.wav', title: 'Pista de prueba 02', artist: 'ARTE', album: 'a01', cover: 'a01.svg' },
   { id: 't03', file: 'prueba-03.wav', title: 'Pista de prueba 03', artist: 'ARTE', album: 'a01', cover: 'a01.svg' },
   { id: 't04', file: 'prueba-04.wav', title: 'Pista de prueba 04', artist: 'Leo', album: 'a02', cover: 'a02.svg' },
-  { id: 't05', file: 'prueba-05.wav', title: 'Pista de prueba 05', artist: 'Leo', album: 'a02', cover: 'a02.svg' }
+  { id: 't05', file: 'prueba-05.wav', title: 'Pista de prueba 05', artist: 'Leo', album: 'a02', cover: 'a02.svg' },
+
+  // 👀 — beats de Leo (convertidos de WAV a MP3 con `npm run wav2mp3`)
+  { id: 'e01', file: 'el-plugg-ha-revivido-y-astro-lo-revivio.mp3', title: 'el plugg ha revivido y astro lo revivio', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e02', file: 'traphollics-dmaj.mp3', title: 'TRAPHOLLICS Dmaj', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e03', file: 'bbw-fmajor.mp3', title: 'bbw Fmajor', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e04', file: 'diskoteka-d.mp3', title: 'diskoteka D', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e05', file: 'gms-fsmin.mp3', title: 'GMS F#min', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e06', file: 'w2k.mp3', title: 'W2K', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e07', file: 's3pr3nd3elp4ry-emin.mp3', title: 'S3Pr3nD3eLp4rY Emin', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e08', file: 'undertaker-fmin.mp3', title: 'Undertaker Fmin', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e09', file: 'introregge-gmin.mp3', title: 'INTROREGGE Gmin', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e10', file: 'w2kkk2.mp3', title: 'W2KKK2', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e11', file: 'wsg.mp3', title: 'WSG', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e12', file: 'freestyle.mp3', title: 'Freestyle', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e13', file: 'wiroz-type-beat-dsmin.mp3', title: 'Wiroz type beat D#min', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e14', file: 'yoshio-suzuki.mp3', title: 'YOSHIO SUZUKI', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e15', file: 'zzzz.mp3', title: 'zzzz', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e16', file: 'shaft.mp3', title: 'SHAFT', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e17', file: 'jxb.mp3', title: 'JXB', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e18', file: 'drumless.mp3', title: 'DRUMLESS', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e19', file: 'h4us3-wirozzzzz.mp3', title: 'H4US3 Wirozzzzz', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e20', file: 'pt2-bmin.mp3', title: ';( pt2 Bmin', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e21', file: 'farru-gsmin.mp3', title: 'farru G#min', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e22', file: 'ak.mp3', title: 'AK', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e23', file: 'fntwy.mp3', title: 'FNTWY', artist: 'Leo', album: '', cover: 'ojos.svg' },
+  { id: 'e24', file: 'drke-fsmin.mp3', title: 'DRKE F#min', artist: 'Leo', album: '', cover: 'ojos.svg' }
 ];
 
 export const musicAlbums = [
@@ -24,7 +51,7 @@ export const musicAlbums = [
 
 export const playlists = [
   { id: 'pl01', title: 'Noches', cover: 'pl01.svg', trackIds: ['t02', 't04', 't01'] },
-  { id: 'pl02', title: 'Todo el archivo', cover: 'pl02.svg', trackIds: ['t01', 't02', 't03', 't04', 't05'] }
+  { id: 'pl02', title: '👀', cover: 'ojos.svg', trackIds: ['e01', 'e02', 'e03', 'e04', 'e05', 'e06', 'e07', 'e08', 'e09', 'e10', 'e11', 'e12', 'e13', 'e14', 'e15', 'e16', 'e17', 'e18', 'e19', 'e20', 'e21', 'e22', 'e23', 'e24'] }
 ];
 
 // poster: imagen opcional en /public/videos/ (si se deja vacío, se usa un fotograma del video)
