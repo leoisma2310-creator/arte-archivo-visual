@@ -25,8 +25,6 @@ import { createPasscode } from './phone/passcode.js';
 import { createHardware } from './phone/hardware.js';
 import { initEffects } from './system/effects.js';
 import { initSfx } from './audio/sfx.js';
-import { getPref, setPref } from './system/prefs.js';
-import { createCatalog } from './catalog/catalog.js';
 import { initCursor } from './catalog/cursor.js';
 import { on, get, emit } from './state.js';
 import { focusSoft } from './ui/focus.js';
@@ -39,11 +37,8 @@ app.innerHTML = `
       <strong class="reveal"><span>Vault</span></strong>
     </a>
     <div class="meta">
-      <span class="reveal"><span>Unidad de memoria 01</span></span>
-      <span class="reveal"><span>2008 — 2026</span></span>
       <span class="ext-actions">
         <button class="ext-btn" type="button" data-ext="cc" title="Tecla C">Centro de control ↑</button>
-        <button class="ext-btn" type="button" data-ext="sound" aria-pressed="true">Sonido: sí</button>
       </span>
     </div>
   </header>
@@ -89,16 +84,10 @@ createHardware(parts.screen, parts.phone);
 on('app:close', () => manager.close());
 on('lock:nudge', () => lock.nudge());
 
-// Pie de estado exterior + cursor e inclinación
-createCatalog();
+// Cursor e inclinación del teléfono (escritorio)
 initCursor({ stage, tiltTarget: stage.querySelector('#phoneTilt') });
 
-// Botones exteriores: Centro de control y silencio (CA10.1)
-const soundBtn = app.querySelector('[data-ext="sound"]');
-const paintSound = (v) => { soundBtn.textContent = `Sonido: ${v ? 'sí' : 'no'}`; soundBtn.setAttribute('aria-pressed', v); };
-paintSound(getPref('sfx'));
-on('pref:sfx', paintSound);
-soundBtn.addEventListener('click', () => setPref('sfx', !getPref('sfx')));
+// Botón exterior: Centro de control (los sonidos se controlan desde el propio teléfono)
 app.querySelector('[data-ext="cc"]').addEventListener('click', () => { if (lock.state !== 'off') controlCenter.toggle(); });
 
 // Cualquier módulo puede pedir abrir una app (p. ej. abrir un audio desde otra app)

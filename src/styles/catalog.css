@@ -1,25 +1,4 @@
-/* ---------- Exterior (escritorio): solo el teléfono en el centro y el pie de estado ---------- */
-
-/* Pie */
-.cat-foot {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 5;
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 28px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--mute);
-  pointer-events: none;
-}
-.cat-foot span { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.cat-state { overflow: hidden; text-overflow: ellipsis; }
+/* ---------- Exterior (escritorio): solo el teléfono en el centro ---------- */
 
 /* ---------- Cursor personalizado ---------- */
 .has-cursor.cursor-in, .has-cursor.cursor-in * { cursor: none !important; }
@@ -54,11 +33,7 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {
-  .cat-foot .cat-state { display: none; }
-}
 @media (max-width: 767px) {
-  .cat-foot { display: none; }
   .phone-tilt { transform: none !important; }
 }
 
