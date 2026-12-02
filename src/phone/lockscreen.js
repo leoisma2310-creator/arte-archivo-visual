@@ -2,6 +2,7 @@ import { focusSoft } from '../ui/focus.js';
 import { gsap } from 'gsap';
 import { emit, set } from '../state.js';
 import { reducedMotion as reduced } from '../ui/motion.js';
+import { absUrl } from '../ui/url.js';
 
 
 /**
@@ -10,7 +11,7 @@ import { reducedMotion as reduced } from '../ui/motion.js';
  */
 export function createLockScreen(screen, { home, onUnlocked }) {
   screen.insertAdjacentHTML('beforeend', `
-    <div class="lock" id="lock" role="region" aria-label="Pantalla de bloqueo" style="--wallpaper:url('${import.meta.env.BASE_URL}wallpapers/fondo.webp')">
+    <div class="lock" id="lock" role="region" aria-label="Pantalla de bloqueo" style="--wallpaper:url('${absUrl(`${import.meta.env.BASE_URL}wallpapers/fondo.webp`)}')">
       <div class="lock-content">
         <div class="lock-clock">
           <time class="lock-time"></time>

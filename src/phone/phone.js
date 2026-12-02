@@ -1,3 +1,4 @@
+import { absUrl } from '../ui/url.js';
 // Construye el marco del teléfono y devuelve las capas de la pantalla.
 const wallpaperUrl = `${import.meta.env.BASE_URL}wallpapers/fondo.webp`;
 
@@ -14,7 +15,7 @@ export function createPhone(mount) {
         <span class="hw-sensor"></span>
       </div>
       <div class="screen" id="screen">
-        <div class="wallpaper" style="--wallpaper:url('${wallpaperUrl}')"></div>
+        <div class="wallpaper" style="--wallpaper:url('${absUrl(wallpaperUrl)}')"></div>
         <div class="home" id="home"></div>
         <div class="app-layer" id="appLayer"></div>
         <div class="statusbar" id="statusbar"></div>

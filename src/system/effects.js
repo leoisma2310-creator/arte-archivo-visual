@@ -1,6 +1,7 @@
 import { on } from '../state.js';
 import { getPref } from './prefs.js';
 import { engine } from '../audio/engine.js';
+import { absUrl } from '../ui/url.js';
 
 /**
  * Aplica las preferencias al DOM: brillo (oscurece todo el sitio), linterna (luz que sigue al cursor
@@ -42,8 +43,8 @@ export function initEffects({ screen, statusbar }) {
   // ---- Fondos ----
   const wallpaper = screen.querySelector('.wallpaper');
   const lock = screen.querySelector('#lock');
-  const applyHome = (url) => wallpaper.style.setProperty('--wallpaper', `url('${url}')`);
-  const applyLock = (url) => lock?.style.setProperty('--wallpaper', `url('${url}')`);
+  const applyHome = (url) => wallpaper.style.setProperty('--wallpaper', `url('${absUrl(url)}')`);
+  const applyLock = (url) => lock?.style.setProperty('--wallpaper', `url('${absUrl(url)}')`);
 
   applyBrightness(getPref('brightness'));
   applyTorch(getPref('flashlight'));
