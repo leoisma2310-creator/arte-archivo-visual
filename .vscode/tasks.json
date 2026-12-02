@@ -1,0 +1,16 @@
+{
+  // Arranca el servidor de desarrollo automáticamente al abrir esta carpeta en VS Code.
+  // La primera vez VS Code pregunta si permites tareas automáticas: elige "Permitir".
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ARTE: servidor de desarrollo",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "silent", "panel": "dedicated" },
+      "runOptions": { "runOn": "folderOpen" }
+    }
+  ]
+}
