@@ -123,7 +123,7 @@ function updateMediaSession(t) {
   const artwork = t.coverUrl
     ? [{ src: new URL(t.coverUrl, location.href).href, sizes: '600x600', type: t.coverUrl.endsWith('.svg') ? 'image/svg+xml' : 'image/jpeg' }]
     : [];
-  navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist || '', album: t.albumTitle || 'ARTE', artwork });
+  navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist || '', album: t.albumTitle || 'Vault', artwork });
 }
 function setPlaybackState(s) { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = s; }
 function updatePosition() {

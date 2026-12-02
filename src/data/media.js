@@ -11,9 +11,9 @@
  */
 
 export const tracks = [
-  { id: 't01', file: 'prueba-01.wav', title: 'Pista de prueba 01', artist: 'ARTE', album: 'a01', cover: 'a01.svg' },
-  { id: 't02', file: 'prueba-02.wav', title: 'Pista de prueba 02', artist: 'ARTE', album: 'a01', cover: 'a01.svg' },
-  { id: 't03', file: 'prueba-03.wav', title: 'Pista de prueba 03', artist: 'ARTE', album: 'a01', cover: 'a01.svg' },
+  { id: 't01', file: 'prueba-01.wav', title: 'Pista de prueba 01', artist: 'Vault', album: 'a01', cover: 'a01.svg' },
+  { id: 't02', file: 'prueba-02.wav', title: 'Pista de prueba 02', artist: 'Vault', album: 'a01', cover: 'a01.svg' },
+  { id: 't03', file: 'prueba-03.wav', title: 'Pista de prueba 03', artist: 'Vault', album: 'a01', cover: 'a01.svg' },
   { id: 't04', file: 'prueba-04.wav', title: 'Pista de prueba 04', artist: 'Leo', album: 'a02', cover: 'a02.svg' },
   { id: 't05', file: 'prueba-05.wav', title: 'Pista de prueba 05', artist: 'Leo', album: 'a02', cover: 'a02.svg' },
 
@@ -53,7 +53,7 @@ export const tracks = [
 ];
 
 export const musicAlbums = [
-  { id: 'a01', title: 'Volumen 01', artist: 'ARTE', year: '2016', cover: 'a01.svg' },
+  { id: 'a01', title: 'Volumen 01', artist: 'Vault', year: '2016', cover: 'a01.svg' },
   { id: 'a02', title: 'Cintas', artist: 'Leo', year: '2016', cover: 'a02.svg' }
 ];
 

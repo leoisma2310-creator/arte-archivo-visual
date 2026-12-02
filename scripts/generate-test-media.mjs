@@ -120,7 +120,7 @@ const cover = (title, sub, a, b) => `<svg xmlns="http://www.w3.org/2000/svg" vie
 <text x="40" y="520" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="64" fill="#fff" letter-spacing="-2">${title}</text>
 <text x="42" y="560" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#fff" opacity=".7" letter-spacing="4">${sub}</text>
 </svg>`;
-save('covers', 'a01.svg', cover('VOLUMEN 01', 'ARTE / 2016', '#1b1b1f', '#5a5f6b'));
+save('covers', 'a01.svg', cover('VOLUMEN 01', 'VAULT / 2016', '#1b1b1f', '#5a5f6b'));
 save('covers', 'a02.svg', cover('CINTAS', 'LEO / 2016', '#3a1f14', '#c2794d'));
 save('covers', 'pl01.svg', cover('NOCHES', 'PLAYLIST', '#0b1530', '#3c5aa6'));
 save('covers', 'pl02.svg', cover('TODO', 'PLAYLIST', '#111', '#888'));

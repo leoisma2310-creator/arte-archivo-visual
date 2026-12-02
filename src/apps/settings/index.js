@@ -62,7 +62,7 @@ registerApp({
             <button class="ios-row st-row" type="button" data-push="info">${badge('#8e8e93', glyph.info)}<span class="ios-row-text"><span class="ios-row-title">Información</span></span>${chevron}</button>
             <div class="ios-row st-row st-secret">${badge('#1c1c1e', glyph.key)}<span class="ios-row-text"><span class="ios-row-title">Código secreto</span><span class="ios-row-sub st-secret-sub"></span></span><button class="nav-btn st-hide" type="button" hidden>Ocultar</button></div>
           </div>
-          <p class="st-foot">ARTE · Archivo visual · Vol. 01</p>`;
+          <p class="st-foot">Vault · Vol. 01</p>`;
         wireRoot(content);
       }
     });
@@ -160,13 +160,13 @@ registerApp({
       title: 'Información',
       render(content) {
         const rows = [
-          ['Nombre', 'ARTE'],
+          ['Nombre', 'Vault'],
           ['Fotos', photos.filter((p) => !p.hidden).length],
           ['Canciones', songs.length],
           ['Videos', videos.length],
           ['Notas de voz', notes.length],
           ['Versión', '2.0 (2016)'],
-          ['Operador', 'ARTE'],
+          ['Operador', 'VAULT'],
           ['Modelo', 'Unidad de memoria 01']
         ];
         content.innerHTML = `<div class="st-group">${rows.map(([k, v]) => `<div class="ios-row st-row st-info"><span class="ios-row-title">${k}</span><span class="st-value">${esc(v)}</span></div>`).join('')}</div>`;

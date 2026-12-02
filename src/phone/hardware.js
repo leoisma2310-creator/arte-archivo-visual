@@ -9,7 +9,7 @@ const bellOff = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5.5 
 export function createHardware(screen, phone) {
   screen.insertAdjacentHTML('beforeend', `
     <div class="vhud vhud-bell" aria-hidden="true"><div class="vhud-icon"></div><span class="vhud-label"></span></div>
-    <div class="banner" role="status" aria-live="polite"><span class="banner-app">ARTE</span><span class="banner-text"></span></div>`);
+    <div class="banner" role="status" aria-live="polite"><span class="banner-app">Vault</span><span class="banner-text"></span></div>`);
   const hud = screen.querySelector('.vhud-bell');
   const banner = screen.querySelector('.banner');
   gsap.set(hud, { autoAlpha: 0 });

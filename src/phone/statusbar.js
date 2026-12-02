@@ -6,7 +6,7 @@ export function createStatusBar(el) {
     <div class="sb-left">
       <svg class="sb-plane" viewBox="0 0 24 24" aria-label="Modo avión"><path d="M21 15.5v-1.8l-8-5V3.5a1.5 1.5 0 0 0-3 0v5.2l-8 5v1.8l8-2.4v5.1l-2.2 1.6v1.4l3.7-1 3.7 1v-1.4L13 18.2v-5.1z" fill="currentColor"/></svg>
       <span class="sb-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="sb-carrier">ARTE</span>
+      <span class="sb-carrier">VAULT</span>
       <svg class="sb-wifi" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.5 5.6 8.9a3.4 3.4 0 0 1 4.8 0L8 11.5Zm-4.1-4.3L2.6 5.8a7.6 7.6 0 0 1 10.8 0l-1.3 1.4a5.7 5.7 0 0 0-8.2 0ZM1.3 4.4 0 3a11.3 11.3 0 0 1 16 0l-1.3 1.4a9.4 9.4 0 0 0-13.4 0Z" fill="currentColor"/></svg>
     </div>
     <div class="sb-center"><time class="sb-time"></time><svg class="sb-lock" viewBox="0 0 9 12" aria-label="Bloqueado"><path d="M2 5V3.5a2.5 2.5 0 0 1 5 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/><rect y="5" width="9" height="7" rx="1.2" fill="currentColor"/></svg></div>

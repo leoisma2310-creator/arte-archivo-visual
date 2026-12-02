@@ -11,8 +11,8 @@ mkdirSync(out, { recursive: true });
 const svg = (pad = 0) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <rect width="512" height="512" fill="#0a0a0a"/>
 <g transform="translate(${pad} ${pad}) scale(${(512 - pad * 2) / 512})">
-<text x="256" y="300" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="150" letter-spacing="-9" fill="#f2f0eb">ARTE</text>
-<circle cx="458" cy="190" r="13" fill="#ff2d55"/>
+<text x="256" y="300" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="124" letter-spacing="-7" fill="#f2f0eb">VAULT</text>
+<circle cx="455" cy="214" r="12" fill="#ff2d55"/>
 <rect x="106" y="338" width="300" height="3" fill="#f2f0eb" opacity=".35"/>
 </g></svg>`;
 
