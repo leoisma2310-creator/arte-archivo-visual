@@ -203,3 +203,4 @@
 .np-progress::-moz-range-thumb { width: calc(var(--u) * 3); height: calc(var(--u) * 12); border-radius: calc(var(--u) * 1); background: #ff2d55; box-shadow: none; }
 .np-vol { --fill: #8e8e93; }
 .np-range:focus-visible { outline: calc(var(--u) * 2) solid #ff2d55; outline-offset: calc(var(--u) * 2); border-radius: 4px; }
+.mu-empty { margin: 0; padding: calc(var(--u) * 24) calc(var(--u) * 15); text-align: center; color: var(--ios-gray-text); font-size: calc(var(--u) * 15); }

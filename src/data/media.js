@@ -5,18 +5,11 @@
  *   music/   canciones      voice/   notas de voz
  *   videos/  videos         covers/  portadas (jpg, png, webp o svg)
  *
- * Los archivos "prueba-*" son audios generados libres de derechos:
- * reemplázalos por los tuyos y cambia aquí título/artista/portada.
+ * Para meter una canción en un álbum, pon el id del álbum en su campo `album`.
  * Para convertir WAV a MP3 (mucho más ligero): npm run wav2mp3 -- "ruta/cancion.wav"
  */
 
 export const tracks = [
-  { id: 't01', file: 'prueba-01.wav', title: 'Pista de prueba 01', artist: 'Vault', album: 'a01', cover: 'a01.svg' },
-  { id: 't02', file: 'prueba-02.wav', title: 'Pista de prueba 02', artist: 'Vault', album: 'a01', cover: 'a01.svg' },
-  { id: 't03', file: 'prueba-03.wav', title: 'Pista de prueba 03', artist: 'Vault', album: 'a01', cover: 'a01.svg' },
-  { id: 't04', file: 'prueba-04.wav', title: 'Pista de prueba 04', artist: 'Leo', album: 'a02', cover: 'a02.svg' },
-  { id: 't05', file: 'prueba-05.wav', title: 'Pista de prueba 05', artist: 'Leo', album: 'a02', cover: 'a02.svg' },
-
   // 👀 — beats de Leo (convertidos de WAV a MP3 con `npm run wav2mp3`)
   { id: 'e01', file: 'el-plugg-ha-revivido-y-astro-lo-revivio.mp3', title: 'el plugg ha revivido y astro lo revivio', artist: 'Leo', album: '', cover: 'ojos.webp' },
   { id: 'e02', file: 'traphollics-dmaj.mp3', title: 'TRAPHOLLICS Dmaj', artist: 'Leo', album: '', cover: 'ojos.webp' },
@@ -53,12 +46,10 @@ export const tracks = [
 ];
 
 export const musicAlbums = [
-  { id: 'a01', title: 'Volumen 01', artist: 'Vault', year: '2016', cover: 'a01.svg' },
-  { id: 'a02', title: 'Cintas', artist: 'Leo', year: '2016', cover: 'a02.svg' }
+  { id: 'mananaestarde', title: 'MAÑANA ES TARDE/EP', artist: 'Leo', year: '', cover: 'manana-es-tarde.webp' }
 ];
 
 export const playlists = [
-  { id: 'pl01', title: 'MAÑANA ES TARDE/EP', cover: 'manana-es-tarde.webp', trackIds: ['t02', 't04', 't01'] },
   { id: 'pl02', title: '👀', cover: 'ojos.webp', trackIds: ['e01', 'e02', 'e03', 'e04', 'e05', 'e06', 'e07', 'e08', 'e09', 'e10', 'e11', 'e12', 'e13', 'e14', 'e15', 'e16', 'e17', 'e18', 'e19', 'e20', 'e21', 'e22', 'e23', 'e24'] },
   { id: 'pl03', title: 'astro07', cover: 'astro07.webp', trackIds: ['e25', 'e26', 'e27', 'e28', 'e29', 'e30'] }
 ];

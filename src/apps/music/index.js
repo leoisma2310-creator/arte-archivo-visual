@@ -61,6 +61,7 @@ registerApp({
 
     // Reproduce y abre "Ahora suena" (R4.4)
     const playFrom = (list, i, opts) => {
+      if (!list.length) return; // álbum o playlist todavía vacíos
       if (opts?.shuffle) engine.playQueue(list, 0, { shuffle: true });
       else engine.playTrackIn(list, i);
       np.open();
@@ -99,10 +100,10 @@ registerApp({
               <h2>${esc(item.title)}</h2>
               ${item.artist ? `<p class="mu-accent">${esc(item.artist)}</p>` : ''}
               <p class="mu-muted">${[item.year, totalMin(item.tracks.length)].filter(Boolean).join(' · ')}</p>
-              <button class="mu-shuffle-all" type="button">${g.shuffle}<span>Aleatorio</span></button>
+              ${item.tracks.length ? `<button class="mu-shuffle-all" type="button">${g.shuffle}<span>Aleatorio</span></button>` : ''}
             </div>
           </header>
-          ${trackRows(item.tracks, { numbered })}`;
+          ${item.tracks.length ? trackRows(item.tracks, { numbered }) : '<p class="mu-empty">Sin canciones todavía.</p>'}`;
         wireTracks(content, item.tracks);
       }
     });
