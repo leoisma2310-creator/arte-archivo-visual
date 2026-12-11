@@ -71,7 +71,7 @@ export const playlists = [
   { id: 'pl02', title: '👀', cover: 'ojos.webp', trackIds: ['e01', 'e02', 'e03', 'e04', 'e05', 'e06', 'e07', 'e08', 'e09', 'e10', 'e11', 'e12', 'e13', 'e14', 'e15', 'e16', 'e17', 'e18', 'e19', 'e20', 'e21', 'e22', 'e23', 'e24', 'e31', 'e32', 'e33', 'e34', 'e35'] },
   { id: 'pl03', title: 'astro07', cover: 'astro07.webp', trackIds: ['e25', 'e26', 'e27', 'e28', 'e29', 'e30'] },
   { id: 'pl04', title: 'barajas ag', cover: 'barajas-ag.webp', trackIds: ['e36', 'e37'] },
-  { id: 'pl05', title: 'mintix', cover: '', trackIds: [], note: 'working.....:)' }
+  { id: 'pl05', title: 'mintix', cover: 'mintix.webp', trackIds: [], note: 'working to deliver the best (no spoilers).... :)' }
 ];
 
 // poster: imagen opcional en /public/videos/ (si se deja vacío, se usa un fotograma del video)
