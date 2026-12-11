@@ -35,6 +35,11 @@ export const tracks = [
   { id: 'e22', file: 'ak.mp3', title: 'AK', artist: 'Leo', album: '', cover: 'ojos.webp' },
   { id: 'e23', file: 'fntwy.mp3', title: 'FNTWY', artist: 'Leo', album: '', cover: 'ojos.webp' },
   { id: 'e24', file: 'drke-fsmin.mp3', title: 'DRKE F#min', artist: 'Leo', album: '', cover: 'ojos.webp' },
+  { id: 'e31', file: 'tr44ak-dsmin.mp3', title: 'TR44AK D#min', artist: 'Leo', album: '', cover: 'ojos.webp' },
+  { id: 'e32', file: 'maniakk-akawirozz-gmaj.mp3', title: 'MANIAKK(AKAWIROZZ) Gmaj', artist: 'Leo', album: '', cover: 'ojos.webp' },
+  { id: 'e33', file: 'ninja-csmin.mp3', title: 'ninja C#min', artist: 'Leo', album: '', cover: 'ojos.webp' },
+  { id: 'e34', file: 'mi-tio-cube-gsmin.mp3', title: 'mi tio cube G#min', artist: 'Leo', album: '', cover: 'ojos.webp' },
+  { id: 'e35', file: 'todomide5madr3.mp3', title: 'todomide5madr3', artist: 'Leo', album: '', cover: 'ojos.webp' },
 
   // astro07 — beats de Leo
   { id: 'e25', file: 'jerkino.mp3', title: 'jerkiño', artist: 'Leo', album: '', cover: 'astro07.webp' },
@@ -57,7 +62,7 @@ export const musicAlbums = [
 ];
 
 export const playlists = [
-  { id: 'pl02', title: '👀', cover: 'ojos.webp', trackIds: ['e01', 'e02', 'e03', 'e04', 'e05', 'e06', 'e07', 'e08', 'e09', 'e10', 'e11', 'e12', 'e13', 'e14', 'e15', 'e16', 'e17', 'e18', 'e19', 'e20', 'e21', 'e22', 'e23', 'e24'] },
+  { id: 'pl02', title: '👀', cover: 'ojos.webp', trackIds: ['e01', 'e02', 'e03', 'e04', 'e05', 'e06', 'e07', 'e08', 'e09', 'e10', 'e11', 'e12', 'e13', 'e14', 'e15', 'e16', 'e17', 'e18', 'e19', 'e20', 'e21', 'e22', 'e23', 'e24', 'e31', 'e32', 'e33', 'e34', 'e35'] },
   { id: 'pl03', title: 'astro07', cover: 'astro07.webp', trackIds: ['e25', 'e26', 'e27', 'e28', 'e29', 'e30'] },
   { id: 'pl04', title: 'barajas ag', cover: '', trackIds: [] },
   { id: 'pl05', title: 'mintix', cover: '', trackIds: [] }
