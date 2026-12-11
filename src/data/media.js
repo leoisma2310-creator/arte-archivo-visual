@@ -55,6 +55,7 @@ export const tracks = [
   { id: 'f02', file: 'ywl.mp3', title: 'YWL', artist: 'Leo', album: 'mananaestarde', cover: 'manana-es-tarde.webp' },
   { id: 'f04', file: 'n0morewzzz.mp3', title: 'no mas paties con los waves', artist: 'Leo', album: 'mananaestarde', cover: 'manana-es-tarde.webp' },
   { id: 'f01', file: 'alocate.mp3', title: 'alocate', artist: 'Leo', album: 'mananaestarde', cover: 'manana-es-tarde.webp' },
+  { id: 'f06', file: 'alocate-jerseyclub.mp3', title: 'ALOCATE #jerseyclub', artist: 'Leo', album: 'mananaestarde', cover: 'manana-es-tarde.webp' },
 
   // barajas ag
   { id: 'e36', file: 'gnggy-emin.mp3', title: 'GNGGY Emin', artist: 'Leo', album: '', cover: '' },
