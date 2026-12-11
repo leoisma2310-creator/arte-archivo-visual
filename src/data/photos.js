@@ -15,11 +15,11 @@
  */
 
 export const albums = [
-  { id: 'archivo', title: 'Archivo', cover: 'imagen1.webp' }
+  { id: 'archivo', title: 'Archivo', cover: 'foto-01.webp' }
   // { id: 'verano-2016', title: 'Verano 2016', cover: 'imagen5.webp' },
 ];
 
-const files = Array.from({ length: 24 }, (_, i) => `imagen${i + 1}.webp`);
+const files = Array.from({ length: 11 }, (_, i) => `foto-${String(i + 1).padStart(2, '0')}.webp`);
 
 export const photos = files.map((file, i) => ({
   id: `p${String(i + 1).padStart(3, '0')}`,
@@ -34,6 +34,10 @@ export const photos = files.map((file, i) => ({
 
 // Para personalizar una foto concreta sin reescribir la lista:
 // Object.assign(photos[0], { date: '2016-07-14', place: 'Bogotá', description: '...' });
+
+// Las fotos 6 y 7 son de la pantalla de una cámara que marca 2025-12-12
+Object.assign(photos[5], { date: '2025-12-12' });
+Object.assign(photos[6], { date: '2025-12-12' });
 
 // ---- No hace falta editar debajo de esta línea ----
 import meta from './photo-meta.json';

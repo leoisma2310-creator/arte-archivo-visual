@@ -1,127 +1,57 @@
 {
-  "imagen1.webp": {
-    "w": 960,
-    "h": 1280,
-    "thumb": "imagen1.webp"
-  },
-  "imagen10.webp": {
-    "w": 1200,
-    "h": 1600,
-    "thumb": "imagen10.webp"
-  },
-  "imagen11.webp": {
-    "w": 1200,
-    "h": 1600,
-    "thumb": "imagen11.webp"
-  },
-  "imagen12.webp": {
-    "w": 1200,
-    "h": 1600,
-    "thumb": "imagen12.webp"
-  },
-  "imagen13.webp": {
-    "w": 1200,
-    "h": 1600,
-    "thumb": "imagen13.webp"
-  },
-  "imagen14.webp": {
+  "foto-01.webp": {
     "w": 1600,
-    "h": 900,
-    "thumb": "imagen14.webp"
+    "h": 1600,
+    "thumb": "foto-01.webp"
   },
-  "imagen15.webp": {
+  "foto-02.webp": {
+    "w": 1179,
+    "h": 1179,
+    "thumb": "foto-02.webp"
+  },
+  "foto-03.webp": {
     "w": 1200,
     "h": 1600,
-    "thumb": "imagen15.webp"
+    "thumb": "foto-03.webp"
   },
-  "imagen16.webp": {
+  "foto-04.webp": {
+    "w": 900,
+    "h": 1600,
+    "thumb": "foto-04.webp"
+  },
+  "foto-05.webp": {
     "w": 1200,
     "h": 1600,
-    "thumb": "imagen16.webp"
+    "thumb": "foto-05.webp"
   },
-  "imagen17.webp": {
+  "foto-06.webp": {
     "w": 1200,
     "h": 1600,
-    "thumb": "imagen17.webp"
+    "thumb": "foto-06.webp"
   },
-  "imagen18.webp": {
-    "w": 1106,
-    "h": 1383,
-    "thumb": "imagen18.webp"
-  },
-  "imagen19.webp": {
+  "foto-07.webp": {
     "w": 1200,
     "h": 1600,
-    "thumb": "imagen19.webp"
+    "thumb": "foto-07.webp"
   },
-  "imagen2.webp": {
-    "w": 1280,
-    "h": 960,
-    "thumb": "imagen2.webp"
-  },
-  "imagen20.webp": {
+  "foto-08.webp": {
     "w": 1200,
     "h": 1600,
-    "thumb": "imagen20.webp"
+    "thumb": "foto-08.webp"
   },
-  "imagen21.webp": {
+  "foto-09.webp": {
+    "w": 1200,
+    "h": 1600,
+    "thumb": "foto-09.webp"
+  },
+  "foto-10.webp": {
     "w": 1600,
-    "h": 900,
-    "thumb": "imagen21.webp"
+    "h": 1200,
+    "thumb": "foto-10.webp"
   },
-  "imagen22.webp": {
+  "foto-11.webp": {
     "w": 1200,
     "h": 1600,
-    "thumb": "imagen22.webp"
-  },
-  "imagen23.webp": {
-    "w": 1200,
-    "h": 1600,
-    "thumb": "imagen23.webp"
-  },
-  "imagen24.jpeg": {
-    "w": 1200,
-    "h": 1600,
-    "thumb": "imagen24.webp"
-  },
-  "imagen24.webp": {
-    "w": 1200,
-    "h": 1600,
-    "thumb": "imagen24.webp"
-  },
-  "imagen3.webp": {
-    "w": 1200,
-    "h": 1600,
-    "thumb": "imagen3.webp"
-  },
-  "imagen4.webp": {
-    "w": 1200,
-    "h": 1600,
-    "thumb": "imagen4.webp"
-  },
-  "imagen5.webp": {
-    "w": 1200,
-    "h": 1600,
-    "thumb": "imagen5.webp"
-  },
-  "imagen6.webp": {
-    "w": 1280,
-    "h": 960,
-    "thumb": "imagen6.webp"
-  },
-  "imagen7.webp": {
-    "w": 1280,
-    "h": 960,
-    "thumb": "imagen7.webp"
-  },
-  "imagen8.webp": {
-    "w": 1280,
-    "h": 960,
-    "thumb": "imagen8.webp"
-  },
-  "imagen9.webp": {
-    "w": 1200,
-    "h": 1600,
-    "thumb": "imagen9.webp"
+    "thumb": "foto-11.webp"
   }
 }
