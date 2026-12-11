@@ -103,7 +103,8 @@ registerApp({
               ${item.tracks.length ? `<button class="mu-shuffle-all" type="button">${g.shuffle}<span>Aleatorio</span></button>` : ''}
             </div>
           </header>
-          ${item.tracks.length ? trackRows(item.tracks, { numbered }) : '<p class="mu-empty">Sin canciones todavía.</p>'}`;
+          ${item.note ? `<figure class="mu-note" aria-label="Nota"><span class="mu-note-band" aria-hidden="true"></span><p>${esc(item.note)}</p></figure>` : ''}
+          ${item.tracks.length ? trackRows(item.tracks, { numbered }) : item.note ? '' : '<p class="mu-empty">Sin canciones todavía.</p>'}`;
         wireTracks(content, item.tracks);
       }
     });

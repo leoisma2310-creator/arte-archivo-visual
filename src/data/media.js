@@ -58,19 +58,20 @@ export const tracks = [
   { id: 'f06', file: 'alocate-jerseyclub.mp3', title: 'ALOCATE #jerseyclub', artist: 'Leo', album: 'mananaestarde', cover: 'manana-es-tarde.webp' },
 
   // barajas ag
-  { id: 'e36', file: 'gnggy-emin.mp3', title: 'GNGGY Emin', artist: 'Leo', album: '', cover: '' },
-  { id: 'e37', file: 'ag-emin.mp3', title: 'AG Emin', artist: 'Leo', album: '', cover: '' }
+  { id: 'e36', file: 'gnggy-emin.mp3', title: 'GNGGY Emin', artist: 'Leo', album: '', cover: 'barajas-ag.webp' },
+  { id: 'e37', file: 'ag-emin.mp3', title: 'AG Emin', artist: 'Leo', album: '', cover: 'barajas-ag.webp' }
 ];
 
 export const musicAlbums = [
   { id: 'mananaestarde', title: 'MAÑANA ES TARDE/EP', artist: 'Leo', year: '', cover: 'manana-es-tarde.webp' }
 ];
 
+// note: texto opcional que aparece en un bloc de notas dentro de la playlist
 export const playlists = [
   { id: 'pl02', title: '👀', cover: 'ojos.webp', trackIds: ['e01', 'e02', 'e03', 'e04', 'e05', 'e06', 'e07', 'e08', 'e09', 'e10', 'e11', 'e12', 'e13', 'e14', 'e15', 'e16', 'e17', 'e18', 'e19', 'e20', 'e21', 'e22', 'e23', 'e24', 'e31', 'e32', 'e33', 'e34', 'e35'] },
   { id: 'pl03', title: 'astro07', cover: 'astro07.webp', trackIds: ['e25', 'e26', 'e27', 'e28', 'e29', 'e30'] },
-  { id: 'pl04', title: 'barajas ag', cover: '', trackIds: ['e36', 'e37'] },
-  { id: 'pl05', title: 'mintix', cover: '', trackIds: [] }
+  { id: 'pl04', title: 'barajas ag', cover: 'barajas-ag.webp', trackIds: ['e36', 'e37'] },
+  { id: 'pl05', title: 'mintix', cover: '', trackIds: [], note: 'working.....:)' }
 ];
 
 // poster: imagen opcional en /public/videos/ (si se deja vacío, se usa un fotograma del video)

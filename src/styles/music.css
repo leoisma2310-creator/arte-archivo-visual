@@ -204,3 +204,49 @@
 .np-vol { --fill: #8e8e93; }
 .np-range:focus-visible { outline: calc(var(--u) * 2) solid #ff2d55; outline-offset: calc(var(--u) * 2); border-radius: 4px; }
 .mu-empty { margin: 0; padding: calc(var(--u) * 24) calc(var(--u) * 15); text-align: center; color: var(--ios-gray-text); font-size: calc(var(--u) * 15); }
+
+/* Bloc de notas dentro de una playlist (mismo estilo que la app Notas) */
+.mu-note {
+  --line: calc(var(--u) * 28);
+  position: relative;
+  margin: calc(var(--u) * 6) calc(var(--u) * 16) calc(var(--u) * 20);
+  padding: calc(var(--u) * 30) calc(var(--u) * 16) calc(var(--u) * 18) calc(var(--u) * 44);
+  min-height: calc(var(--u) * 170);
+  border-radius: calc(var(--u) * 4);
+  background:
+    linear-gradient(90deg, transparent calc(var(--u) * 32), rgba(225, 80, 70, .55) calc(var(--u) * 32) calc(var(--u) * 33), transparent calc(var(--u) * 33) calc(var(--u) * 35), rgba(225, 80, 70, .55) calc(var(--u) * 35) calc(var(--u) * 36), transparent calc(var(--u) * 36)),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--line) - var(--u) * 1), rgba(120, 165, 210, .55) calc(var(--line) - var(--u) * 1) var(--line)),
+    linear-gradient(180deg, #fff7c9, #fdeea0);
+  background-position: 0 0, 0 calc(var(--u) * 26), 0 0;
+  box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 12) rgba(0, 0, 0, .18), 0 calc(var(--u) * 1) calc(var(--u) * 2) rgba(0, 0, 0, .12);
+  transform: rotate(-1.2deg);
+  overflow: hidden;
+}
+.mu-note-band { /* franja de cuero cosido */
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(var(--u) * 22);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #a2643a, #6b3a1d);
+  box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 3) rgba(0, 0, 0, .3);
+}
+.mu-note-band::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * 4);
+  right: calc(var(--u) * 4);
+  bottom: calc(var(--u) * 5);
+  border-bottom: calc(var(--u) * 1.2) dashed rgba(255, 222, 180, .75);
+}
+.mu-note p {
+  margin: 0;
+  font-family: "Noteworthy", "Marker Felt", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  font-size: calc(var(--u) * 20);
+  line-height: var(--line);
+  color: #2a1d10;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
