@@ -28,7 +28,7 @@ export function runIntro({ phone, screen, lock, header }) {
 
   screen.insertAdjacentHTML('beforeend', `
     <div class="boot" id="boot">
-      <div class="boot-logo" aria-label="Vault">VAULT</div>
+      <img class="boot-logo" src="${import.meta.env.BASE_URL}icons/boot-logo.webp" alt="Vault" width="512" height="512" decoding="async">
       <div class="boot-bar" role="progressbar" aria-label="Cargando" aria-valuemin="0" aria-valuemax="100"><i></i></div>
       <button class="boot-skip" type="button">Saltar intro</button>
     </div>`);
