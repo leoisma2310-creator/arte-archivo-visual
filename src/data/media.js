@@ -42,7 +42,14 @@ export const tracks = [
   { id: 'e27', file: 'deprimido-en-el-antro.mp3', title: 'dEpriMIdo en el Antro', artist: 'Leo', album: '', cover: 'astro07.webp' },
   { id: 'e28', file: 'waveradio88-00fm.mp3', title: 'WAVERADIO88.00FM', artist: 'Leo', album: '', cover: 'astro07.webp' },
   { id: 'e29', file: 'alaikum-salaam.mp3', title: 'alaikum salaam', artist: 'Leo', album: '', cover: 'astro07.webp' },
-  { id: 'e30', file: 'futuree.mp3', title: 'futuree', artist: 'Leo', album: '', cover: 'astro07.webp' }
+  { id: 'e30', file: 'futuree.mp3', title: 'futuree', artist: 'Leo', album: '', cover: 'astro07.webp' },
+
+  // MAÑANA ES TARDE/EP — en este orden
+  { id: 'f05', file: 'g-s-y-w-s.mp3', title: 'G\'s y W\'s', artist: 'Leo', album: 'mananaestarde', cover: 'manana-es-tarde.webp' },
+  { id: 'f03', file: 'ese-entonces.mp3', title: 'Ese entonces', artist: 'Leo', album: 'mananaestarde', cover: 'manana-es-tarde.webp' },
+  { id: 'f02', file: 'ywl.mp3', title: 'YWL', artist: 'Leo', album: 'mananaestarde', cover: 'manana-es-tarde.webp' },
+  { id: 'f04', file: 'n0morewzzz.mp3', title: 'no mas paties con los waves', artist: 'Leo', album: 'mananaestarde', cover: 'manana-es-tarde.webp' },
+  { id: 'f01', file: 'alocate.mp3', title: 'alocate', artist: 'Leo', album: 'mananaestarde', cover: 'manana-es-tarde.webp' },
 ];
 
 export const musicAlbums = [
