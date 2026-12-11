@@ -58,7 +58,7 @@ export const musicAlbums = [
 ];
 
 export const playlists = [
-  { id: 'pl01', title: 'Noches', cover: 'pl01.svg', trackIds: ['t02', 't04', 't01'] },
+  { id: 'pl01', title: 'MAÑANA ES TARDE/EP', cover: 'manana-es-tarde.webp', trackIds: ['t02', 't04', 't01'] },
   { id: 'pl02', title: '👀', cover: 'ojos.webp', trackIds: ['e01', 'e02', 'e03', 'e04', 'e05', 'e06', 'e07', 'e08', 'e09', 'e10', 'e11', 'e12', 'e13', 'e14', 'e15', 'e16', 'e17', 'e18', 'e19', 'e20', 'e21', 'e22', 'e23', 'e24'] },
   { id: 'pl03', title: 'astro07', cover: 'astro07.webp', trackIds: ['e25', 'e26', 'e27', 'e28', 'e29', 'e30'] }
 ];
