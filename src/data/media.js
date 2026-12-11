@@ -76,11 +76,10 @@ export const playlists = [
 
 // poster: imagen opcional en /public/videos/ (si se deja vacío, se usa un fotograma del video)
 export const videos = [
-  { id: 'v01', file: 'video1.mp4', title: 'Fragmento 01', poster: '', date: '' },
-  { id: 'v02', file: 'video-02.mp4', title: 'Fragmento 02', poster: '', date: '2026-12-10' },
-  { id: 'v03', file: 'video-03.mp4', title: 'Fragmento 03', poster: '', date: '2026-12-10' },
-  { id: 'v04', file: 'video-04.mp4', title: 'Fragmento 04', poster: '', date: '2026-12-10' },
-  { id: 'v05', file: 'video-05.mp4', title: 'Fragmento 05', poster: '', date: '2026-12-10' }
+  { id: 'v02', file: 'video-02.mp4', title: 'Fragmento 01', poster: '', date: '2026-12-10' },
+  { id: 'v03', file: 'video-03.mp4', title: 'Fragmento 02', poster: '', date: '2026-12-10' },
+  { id: 'v04', file: 'video-04.mp4', title: 'Fragmento 03', poster: '', date: '2026-12-10' },
+  { id: 'v05', file: 'video-05.mp4', title: 'Fragmento 04', poster: '', date: '2026-12-10' }
 ];
 
 export const voiceNotes = [
